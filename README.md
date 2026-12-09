@@ -22,6 +22,7 @@ uygulama yoktur. Tek istisna iletişim formudur (bkz. [İletişim formu](#ileti�
 | sharp                          | Fotoğrafları web için küçültür           |
 | Cloudflare Workers             | Yayın (statik dosyalar) ve iletişim formu     |
 | Cloudflare Email Routing       | Form taleplerini e-posta olarak iletir          |
+| Google Maps JavaScript API     | Elkart dolum noktaları haritası                 |
 
 ## Kurulum ve komutlar
 
@@ -149,6 +150,20 @@ Cloudflare panelinde gerekenler:
 
 `npm run dev` formu çalıştırmaz, form için `npx wrangler dev` kullanılır (siteyi derleyip http://localhost:8787 adresinde açar).
 Yerelde e-posta gönderilmez; oluşan e-posta `.wrangler/tmp/` altına dosya olarak yazılır.
+
+## Elkart dolum haritası (Google Maps)
+
+`/elkart-dolum-noktalari/` sayfasındaki harita Google Maps JavaScript API ile çizilir. ATM verisi
+`src/data/elkartDolum.ts` içindedir; harita yalnızca o sayfada ve bölüm ekrana yaklaşınca yüklenir.
+Derleme sırasında iki ortam değişkeni okunur (örnek: `.env.example`):
+
+- `PUBLIC_GOOGLE_MAPS_API_KEY`: Google Cloud'da açılan tarayıcı anahtarı. Sayfanın kaynağında görünür; bu yüzden
+  anahtar "Websites" kısıtıyla yalnızca `konyakiosk.com` adreslerine ve yalnızca Maps JavaScript API'ye açılır.
+- `PUBLIC_GOOGLE_MAPS_MAP_ID`: Google Cloud > Map Management'ta açılan harita kimliği (işaretler için gerekli).
+
+Yerelde değişkenler `.env` dosyasına yazılır (git'e girmez). Yayında Cloudflare panelinde Workers & Pages >
+konyakioskcom > Settings > Build > Variables and secrets altına eklenir. Anahtar tanımlı değilse yayındaki
+sayfada harita açılmaz; liste, arama ve "Konumumu kullan" sıralaması çalışmaya devam eder.
 
 ## Yayın
 

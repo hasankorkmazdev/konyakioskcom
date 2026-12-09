@@ -2,11 +2,13 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { nedirPages } from './src/data/nedir';
 import { posts } from './src/data/posts';
+import { elkartDolumSayfasi } from './src/data/elkartDolum';
 
 // Sitemap'e yalnızca gerçek tarihi bilinen sayfalar için lastmod yazılır (yapay "bugün" tarihi verilmez).
 const lastmods = new Map([
   ...nedirPages.map((n) => [`/${n.slug}/`, n.modified]),
   ...posts.map((p) => [`/blog/${p.slug}/`, p.date]),
+  ['/elkart-dolum-noktalari/', elkartDolumSayfasi.checked],
 ]);
 
 export default defineConfig({
