@@ -20,7 +20,7 @@ export const references: Reference[] = [
     facts: [
       { value: '68', label: 'kiosk' },
       { value: '60.000', label: 'günlük işlem' },
-      { value: '~1 milyon TL', label: 'günlük işlem hacmi' },
+      { value: '%97', label: 'başarı oranı' },
       { value: '7/24', label: 'kesintisiz hizmet' },
     ],
     sections: [

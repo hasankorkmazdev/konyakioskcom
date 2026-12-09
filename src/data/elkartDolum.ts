@@ -9,7 +9,8 @@ export type { DolumNoktasi, DolumSayfasi } from '../types';
 // - Konumlar: Konbeltaş dolum ATM'lerinin servis kayıtları. Belediyenin listesindeki (konyakart.konya.bel.tr/sayfa/dolumnoktalari)
 //   68 "KONBELTAŞ (KIOSK)" satırıyla koordinat koordinat karşılaştırıldı, hepsi eşleşti (9 Aralık 2026).
 //   Belediye listesindeki adsız "KONBELTAŞ (YENİ)" kaydı (Ferhuniye) adı bilinmediği için alınmadı.
-// - Mahalle ve ilçe: koordinattan OpenStreetMap Nominatim ile çıkarıldı. Kültür Park 3 ve 5 İhsaniye, diğerleri Ferhuniye çıktı.
+// - Mahalle ve ilçe: koordinattan OpenStreetMap Nominatim ile çıkarıldı. Kültür Park 5 İhsaniye, diğerleri Ferhuniye çıktı.
+//   Kültür Park 1, 2 ve 3 aynı yerde; 4 ve 5 bu üçünün yakınında.
 // - ATM'deki işlemler ve ödeme: references.ts içindeki Konya Kart projesi (kendi ürettiğimiz kiosklar).
 // - e-Dolum, yeşil buton, mobil uygulama, bakiye sorgulama: edolum.konya.bel.tr, konyakart.konya.bel.tr ve atus.konya.bel.tr (9 Aralık 2026).
 // Ücret bilgisi bilerek yazılmadı: sık değişiyor, resmi ücret sayfasına bağlantı veriliyor.
@@ -56,7 +57,7 @@ export const dolumNoktalari: DolumNoktasi[] = [
   { no: 38, ad: 'Şehitler Camii', mahalle: 'Aydınlıkevler', ilce: 'Selçuklu', lat: 37.911240, lng: 32.500032 },
   { no: 39, ad: 'Karatay Kongre Merkezi', mahalle: 'Fetih', ilce: 'Karatay', lat: 37.868978, lng: 32.535501 },
   { no: 40, ad: 'Karşehir', mahalle: 'Fetih', ilce: 'Karatay', lat: 37.868917, lng: 32.542680 },
-  { no: 41, ad: 'Kültür Park 3', mahalle: 'İhsaniye', ilce: 'Selçuklu', lat: 37.873000, lng: 32.488000 },
+  { no: 41, ad: 'Kültür Park 3', mahalle: 'Ferhuniye', ilce: 'Selçuklu', lat: 37.873906, lng: 32.489293 }, // Kültür Park 1 ve 2 ile aynı yerde (servis bilgisi)
   { no: 42, ad: 'Kültür Park 4', mahalle: 'Ferhuniye', ilce: 'Selçuklu', lat: 37.873810, lng: 32.488670 },
   { no: 43, ad: 'Kültür Park 5', mahalle: 'İhsaniye', ilce: 'Selçuklu', lat: 37.873800, lng: 32.488040 },
   { no: 44, ad: 'Texas 2', mahalle: 'Şemsitebrizi', ilce: 'Karatay', lat: 37.873541, lng: 32.494231 },

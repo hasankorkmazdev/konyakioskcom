@@ -1,8 +1,3 @@
-// İletişim ve bayilik formu (POST /api/iletisim) -> Cloudflare Email Routing ile e-posta.
-// worker/index.js tarafından çağrılır. E-posta wrangler.jsonc'deki MAIL (send_email) bağlantısıyla gönderilir.
-// Alıcı, Cloudflare > Email Routing > Destination addresses altında doğrulanmış bir adres olmalıdır.
-// Ortam değişkeni (Workers & Pages > konyakioskcom > Settings > Variables and Secrets):
-//   MAIL_TO   (isteğe bağlı, varsayılan hasankorkmazdev@gmail.com)
 import { EmailMessage } from 'cloudflare:email';
 
 // Gönderen adres konyakiosk.com üzerinde olmalı (Email Routing bu alan adında açık).
