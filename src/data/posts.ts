@@ -120,11 +120,11 @@ export const posts: Post[] = [
       {
         heading: 'Deneyimimiz: tabletin olamayacağı yerler',
         paragraphs: [
-          "Konya Büyükşehir Belediyesi için kurduğumuz 58 Konya Kart dolum kiosku dış mekân kabininde, kâğıt para ve kredi kartı kabul ederek 7/24 çalışıyor; nakit ünitesi, yazıcı ve bilgisayar tek gövdede. Bu iş tabletle yapılamazdı. KOSKİ, Sivas ve Iğdır belediyelerindeki tahsilat kioskları için de aynı şey geçerli.",
+          "Konya Büyükşehir Belediyesi için kurduğumuz 68 Konya Kart dolum kiosku dış mekân kabininde, kâğıt para ve kredi kartı kabul ederek 7/24 çalışıyor; nakit ünitesi, yazıcı ve bilgisayar tek gövdede. Bu iş tabletle yapılamazdı. KOSKİ, Sivas ve Iğdır belediyelerindeki tahsilat kioskları için de aynı şey geçerli.",
           'Buna karşılık kafe ve restoranlarda yatay masa tipi sipariş kiosku öneriyoruz; çünkü fiş yazıcısı ve POS tek gövdede olmalı, ekran da görsel menü için geniş olmalı. Yalnızca masada menü göstermek isteyen işletmeye ise kiosk önermeyiz: tablet yeter.',
         ],
         list: [
-          { text: 'Konya Kart dolum kiosku projesi: 58 cihaz, üç etap', href: '/referanslar/konya-buyuksehir-belediyesi/' },
+          { text: 'Konya Kart dolum kiosku projesi: 68 cihaz', href: '/referanslar/konya-buyuksehir-belediyesi/' },
           { text: 'Self servis sipariş kiosku: kafe ve restoran kurulumları', href: '/kullanim-alanlari/self-servis-siparis-kiosku/' },
           { text: 'Restoran sipariş kiosku nedir, nasıl seçilir?', href: '/restoran-siparis-kiosku-nedir/' },
         ],

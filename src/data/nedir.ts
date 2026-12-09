@@ -147,7 +147,7 @@ export const nedirPages: Nedir[] = [
         heading: "Türkiye'den gerçek kiosk örnekleri",
         paragraphs: ["Vectanom Kiosk olarak Türkiye'nin farklı illerinde kurduğumuz kiosklardan bazıları:"],
         list: [
-          { label: 'Konya Büyükşehir Belediyesi', text: '58 Konya Kart dolum ve satış kiosku; günde yaklaşık 60.000 işlem, dış mekânda 7/24 çalışma', href: '/referanslar/konya-buyuksehir-belediyesi/' },
+          { label: 'Konya Büyükşehir Belediyesi', text: '68 Konya Kart dolum ve satış kiosku; günde yaklaşık 60.000 işlem, dış mekânda 7/24 çalışma', href: '/referanslar/konya-buyuksehir-belediyesi/' },
           { label: 'Adıyaman Belediyesi', text: 'Yaman Kart yükleme ve fatura ödemeyi tek cihazda yapan 3 akıllı vezne', href: '/referanslar/adiyaman-belediyesi/' },
           { label: 'KOSKİ', text: 'nakit ve kredi kartlı su bedeli tahsilat kioskları', href: '/referanslar/koski/' },
           { label: 'KASKİ', text: 'Kahramanmaraş tahsilat kiosku', href: '/referanslar/kaski/' },
@@ -247,7 +247,7 @@ export const nedirPages: Nedir[] = [
           'Belediyelerde vatandaşlar su, vergi ve benzeri bedelleri gişede sıra beklemeden kiosktan ödeyebilir. Konya Büyükşehir Belediyesi, KOSKİ, KASKİ, Sivas ve Iğdır belediyeleri için tahsilat kioskları ürettik. Yerinde çekilmiş fotoğraflar ve proje notları için referanslar sayfamıza bakabilirsiniz.',
         ],
         list: [
-          { text: 'Konya Kart dolum ve satış kioskları: 58 cihazlık proje', href: '/referanslar/konya-buyuksehir-belediyesi/' },
+          { text: 'Konya Kart dolum ve satış kioskları: 68 cihazlık proje', href: '/referanslar/konya-buyuksehir-belediyesi/' },
           { text: 'Ulaşım kartı dolum kiosku', href: '/kullanim-alanlari/ulasim-karti-dolum-kiosku/' },
           { text: 'Referanslarımızı inceleyin', href: '/referanslar/' },
         ],
@@ -315,7 +315,7 @@ export const nedirPages: Nedir[] = [
           "Vectanom kiosklarının gövdesi, dış mekân kabini ve yazılımı Türkiye'de, Express Bilgisayar bünyesinde üretilir. Bu, projeye göre özel üretim yapabilmek demektir: farklı ekran boyutu ve gövde ölçüsü, marka renginde boya, reklam kaplama, kurum logosu ve arayüz tasarımı. Yedek parça ve servis de aynı yerden sağlanır.",
         ],
         list: [
-          { text: 'Örnek: Konya Kart için 58 dış mekân kiosku, üç etapta', href: '/referanslar/konya-buyuksehir-belediyesi/' },
+          { text: 'Örnek: Konya Kart için 68 dış mekân kiosku', href: '/referanslar/konya-buyuksehir-belediyesi/' },
           { text: 'Garanti, bakım, özel üretim ve proje ortaklığı', href: '/hakkimizda/' },
         ],
       },

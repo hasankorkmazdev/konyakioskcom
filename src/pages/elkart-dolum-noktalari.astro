@@ -1,0 +1,407 @@
+---
+// Elkart (Konya Kart) dolum ATM'leri: harita, arama ve konuma göre sıralanan liste.
+// Metin ve ATM verisi src/data/elkartDolum.ts içinde.
+// JavaScript'siz ziyaretçi ve arama motorları tüm ATM'leri HTML listesinde görür; harita (Google Maps JavaScript API),
+// arama kutusu ve "Konumumu kullan" düğmesi betik çalışınca açılır.
+// Harita için ortam değişkenleri (yerelde .env, yayında Cloudflare Workers Builds > Build variables):
+//   PUBLIC_GOOGLE_MAPS_API_KEY  tarayıcı anahtarı, alan adıyla kısıtlı
+//   PUBLIC_GOOGLE_MAPS_MAP_ID   Google Cloud > Map Management'ta açılan harita kimliği
+// Anahtar yoksa yayındaki sayfada harita açılmaz, liste, arama ve konum sıralaması çalışmaya devam eder.
+import Base from '../layouts/Base.astro';
+import Button from '../components/ui/Button.astro';
+import Section from '../components/ui/Section.astro';
+import PageHead from '../components/ui/PageHead.astro';
+import Photo from '../components/ui/Photo.astro';
+import ContentSections from '../components/kiosk/ContentSections.astro';
+import Faq from '../components/sections/Faq.astro';
+import Cta from '../components/sections/Cta.astro';
+import { dolumNoktalari, dolumIlceleri, atmAdi, elkartDolumSayfasi as s, type DolumNoktasi } from '../data/elkartDolum';
+import { getGroup } from '../data/galeri';
+import { formatDate } from '../lib/text';
+
+const path = '/elkart-dolum-noktalari/';
+const photo = getGroup('referanslar/konya-buyuksehir-belediyesi').photos.find((p) => p.id === s.photoId);
+
+// Liste sırası: ilçe (ATM sayısına göre), sonra mahalle, sonra ATM adı
+const byTr = (a: string, b: string) => a.localeCompare(b, 'tr', { numeric: true });
+const atms = [...dolumNoktalari].sort(
+  (a, b) => dolumIlceleri.indexOf(a.ilce) - dolumIlceleri.indexOf(b.ilce) || byTr(a.mahalle, b.mahalle) || byTr(a.ad, b.ad),
+);
+
+// Yol tarifi: başlangıç noktası verilmez, harita uygulaması ziyaretçinin konumundan başlatır.
+const googleUrl = (n: DolumNoktasi) => `https://www.google.com/maps/dir/?api=1&destination=${n.lat},${n.lng}`;
+const yandexUrl = (n: DolumNoktasi) => `https://yandex.com.tr/harita/?rtext=~${n.lat},${n.lng}&rtt=auto`;
+---
+
+<Base title={s.title} description={s.description} path={path} image={photo?.download} crumbs={[{ name: 'Elkart Dolum Noktaları', path }]} faq={s.faq}>
+  <PageHead title={s.h1} lead={s.intro}>
+    <p class="post-meta">Son kontrol: <time datetime={s.checked}>{formatDate(s.checked)}</time></p>
+    <p class="notice">{s.notice}</p>
+  </PageHead>
+
+  <Section title={s.locator.heading}>
+    <p class="loc-lead">{s.locator.text}</p>
+    <div class="locator" data-locator>
+      <div class="loc-controls">
+        <Button data-yakin hidden>Konumumu kullan</Button>
+        <input class="loc-search" type="search" data-ara hidden placeholder="Durak, mahalle ya da ilçe arayın" aria-label="Dolum ATM'si arayın" />
+        <p class="loc-msg" data-mesaj aria-live="polite"></p>
+      </div>
+      <div class="loc-map" data-harita hidden></div>
+      <ul class="loc-list" data-liste>
+        {atms.map((n) => (
+          <li class="atm" data-lat={n.lat} data-lng={n.lng}>
+            <span class="atm-head">
+              <strong class="atm-name">{atmAdi(n)}</strong>
+              <span class="atm-dist" hidden></span>
+            </span>
+            <span class="atm-place">{n.mahalle} Mahallesi, {n.ilce}</span>
+            <span class="atm-links">
+              <a href={googleUrl(n)} target="_blank" rel="noopener">Google Haritalar</a>
+              <a href={yandexUrl(n)} target="_blank" rel="noopener">Yandex Haritalar</a>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p class="muted loc-source">{s.locator.source} Son kontrol: {formatDate(s.checked)}.</p>
+  </Section>
+
+  <Section as="article" width="narrow" class="prose">
+    {photo && <Photo photo={photo} class="atm-photo" />}
+    <ContentSections sections={s.sections} />
+    <h2>Resmi bağlantılar</h2>
+    <ul class="ticks">
+      {s.officialLinks.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li>)}
+    </ul>
+  </Section>
+
+  <Faq items={s.faq} />
+  <Cta title={s.cta.title} text={s.cta.text} />
+</Base>
+
+<script>
+  // Harita (Google Maps), arama ve "Konumumu kullan". ATM bilgisi liste öğelerinden okunur (data-lat / data-lng ve metin);
+  // ayrı bir veri dosyası tarayıcıya gönderilmez. Konum sunucumuza gönderilmez, mesafe tarayıcıda hesaplanır.
+  type LatLng = google.maps.LatLngLiteral;
+  type Pin = google.maps.marker.AdvancedMarkerElement;
+
+  const API_KEY: string = import.meta.env.PUBLIC_GOOGLE_MAPS_API_KEY ?? '';
+  // DEMO_MAP_ID yalnızca deneme içindir; yayında Google Cloud'da açılan harita kimliği kullanılır
+  const MAP_ID: string = import.meta.env.PUBLIC_GOOGLE_MAPS_MAP_ID || 'DEMO_MAP_ID';
+
+  const root = document.querySelector<HTMLElement>('[data-locator]');
+  const mapEl = document.querySelector<HTMLElement>('[data-harita]');
+  const list = document.querySelector<HTMLUListElement>('[data-liste]');
+  const button = document.querySelector<HTMLButtonElement>('[data-yakin]');
+  const search = document.querySelector<HTMLInputElement>('[data-ara]');
+  const message = document.querySelector<HTMLElement>('[data-mesaj]');
+
+  const KONYA: LatLng = { lat: 37.905, lng: 32.495 };
+  const narrow = window.matchMedia('(max-width: 900px)');
+
+  const rad = (d: number) => (d * Math.PI) / 180;
+  /** İki koordinat arasındaki kuş uçuşu mesafe (metre) */
+  const distance = (a: LatLng, b: LatLng) => {
+    const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lng - a.lng) / 2) ** 2;
+    return 2 * 6371000 * Math.asin(Math.sqrt(h));
+  };
+  const km = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 });
+  const distanceText = (m: number) => (m < 1000 ? `${Math.max(10, Math.round(m / 10) * 10)} m` : `${km.format(m / 1000)} km`);
+  /** Aramada Türkçe karakter ve büyük-küçük harf farkını yok sayar: "Kültür" → "kultur" */
+  const fold = (t: string) =>
+    t.toLocaleLowerCase('tr').replace(/[çğıöşü]/g, (c) => ({ ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u' })[c as 'ç'] ?? c).trim();
+
+  /** Google Maps JavaScript API'yi yükler (bir kez). */
+  function loadGoogleMaps() {
+    return new Promise<void>((resolve, reject) => {
+      const w = window as unknown as Record<string, unknown>;
+      w.__elkartHaritaHazir = () => resolve();
+      const params = new URLSearchParams({ v: 'weekly', language: 'tr', region: 'TR', loading: 'async', callback: '__elkartHaritaHazir' });
+      if (API_KEY) params.set('key', API_KEY);
+      const s = document.createElement('script');
+      s.src = `https://maps.googleapis.com/maps/api/js?${params}`;
+      s.async = true;
+      s.onerror = () => reject(new Error('Google Maps yüklenemedi'));
+      document.head.append(s);
+    });
+  }
+
+  if (root && mapEl && list && button && search && message) {
+    const items = Array.from(list.children) as HTMLElement[];
+    const pos = (li: HTMLElement): LatLng => ({ lat: Number(li.dataset.lat), lng: Number(li.dataset.lng) });
+    const key = (li: HTMLElement) => `${li.dataset.lat},${li.dataset.lng}`;
+    const searchText = new Map(items.map((li) => [li, fold(li.textContent ?? '')]));
+
+    let map: google.maps.Map | undefined;
+    let info: google.maps.InfoWindow | undefined;
+    let MarkerClass: typeof google.maps.marker.AdvancedMarkerElement | undefined;
+    const markers = new Map<string, Pin>(); // koordinat → işaret (aynı yerdeki ATM'ler tek işarette)
+    let userMarker: Pin | undefined;
+    let active: HTMLElement | undefined;
+
+    /** Aynı koordinattaki ATM'ler (Otogar 1-2, Kampüs 1-2-3 gibi) */
+    const sameSpot = (li: HTMLElement) => items.filter((x) => key(x) === key(li));
+
+    function popupContent(lis: HTMLElement[]) {
+      const box = document.createElement('div');
+      box.className = 'atm-pop';
+      for (const li of lis) {
+        const part = document.createElement('div');
+        for (const sel of ['.atm-name', '.atm-place', '.atm-dist:not([hidden])', '.atm-links']) {
+          const el = li.querySelector(sel);
+          if (el) part.append(el.cloneNode(true));
+        }
+        box.append(part);
+      }
+      return box;
+    }
+
+    /** Harita açılamazsa (anahtar reddedildi, betik engellendi) liste düzenine dön */
+    function dropMap() {
+      info?.close();
+      map = undefined;
+      mapEl!.hidden = true;
+      root!.classList.remove('has-map');
+    }
+
+    /** Harita belli bir görünüme oturunca çalıştırır; görünüm değişmezse kısa bir süre sonra yine çalıştırır */
+    function whenIdle(fn: () => void) {
+      let done = false;
+      const run = () => {
+        if (done) return;
+        done = true;
+        fn();
+      };
+      if (map) google.maps.event.addListenerOnce(map, 'idle', run);
+      setTimeout(run, 1200);
+    }
+
+    function select(li: HTMLElement, from: 'list' | 'map') {
+      active?.classList.remove('is-active');
+      active = li;
+      li.classList.add('is-active');
+      if (from === 'map' && !narrow.matches) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      const marker = markers.get(key(li));
+      if (!map || !info || !marker) return;
+      if (from === 'list') {
+        if ((map.getZoom() ?? 0) < 16) map.setZoom(16);
+        map.panTo(pos(li));
+        if (narrow.matches) mapEl!.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
+      info.setContent(popupContent(sameSpot(li)));
+      info.open({ anchor: marker, map, shouldFocus: false });
+    }
+
+    function pinElement(className: string, text = '') {
+      const el = document.createElement('div');
+      el.className = className;
+      el.textContent = text;
+      return el;
+    }
+
+    async function initMap() {
+      if (!API_KEY && !import.meta.env.DEV) return; // anahtar tanımlı değil: yalnızca liste
+      try {
+        await loadGoogleMaps();
+        const [maps, marker] = (await Promise.all([google.maps.importLibrary('maps'), google.maps.importLibrary('marker')])) as [
+          google.maps.MapsLibrary,
+          google.maps.MarkerLibrary,
+        ];
+        MarkerClass = marker.AdvancedMarkerElement;
+        mapEl!.hidden = false;
+        root!.classList.add('has-map');
+        map = new maps.Map(mapEl!, {
+          mapId: MAP_ID,
+          center: KONYA,
+          zoom: 11,
+          isFractionalZoomEnabled: true, // dar ekranda da tüm ATM'ler gereğinden uzak olmadan sığsın
+          gestureHandling: 'cooperative', // sayfa kaydırılırken harita takılmaz; yakınlaştırmak için Ctrl ya da iki parmak
+          clickableIcons: false, // Google'ın dükkân ve durak simgeleri ATM kutusuyla karışmasın
+          streetViewControl: false,
+        });
+        info = new maps.InfoWindow({ maxWidth: 300 });
+      } catch {
+        dropMap(); // harita yüklenemezse liste, arama ve konum sıralaması çalışmaya devam eder
+        return;
+      }
+
+      const bounds = new google.maps.LatLngBounds();
+      for (const li of items) {
+        bounds.extend(pos(li));
+        if (markers.has(key(li))) continue;
+        const lis = sameSpot(li);
+        const pin = new MarkerClass({
+          map,
+          position: pos(li),
+          content: pinElement('atm-pin', lis.length > 1 ? String(lis.length) : ''),
+          title: lis.map((x) => x.querySelector('.atm-name')?.textContent).join(', '),
+          gmpClickable: true,
+        });
+        pin.addEventListener('gmp-click', () => select(li, 'map'));
+        markers.set(key(li), pin);
+      }
+      map.fitBounds(bounds, 24);
+    }
+
+    // Google, anahtar geçersizse ya da bu alan adına izin verilmemişse bu işlevi çağırır
+    (window as unknown as Record<string, unknown>).gm_authFailure = dropMap;
+
+    // Arama: ad, mahalle ve ilçede geçen kelimeye göre liste ve haritayı süzer
+    search.addEventListener('input', () => {
+      const q = fold(search.value);
+      let shown = 0;
+      for (const li of items) {
+        const ok = !q || searchText.get(li)!.includes(q);
+        li.hidden = !ok;
+        if (ok) shown++;
+      }
+      if (map) {
+        info?.close();
+        for (const [k, pin] of markers) pin.map = items.some((li) => key(li) === k && !li.hidden) ? map : null;
+      }
+      message.textContent = !q ? '' : shown ? `${shown} ATM bulundu.` : 'Bu aramayla eşleşen ATM yok. Durak, mahalle ya da ilçe adı yazın.';
+    });
+
+    // Liste: satıra tıklanınca (bağlantılar dışında) ATM haritada açılır
+    for (const li of items) {
+      li.tabIndex = 0;
+      li.addEventListener('click', (e) => {
+        if (!(e.target as HTMLElement).closest('a')) select(li, 'list');
+      });
+      li.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && e.target === li) select(li, 'list');
+      });
+    }
+
+    // Konumumu kullan: listeyi mesafeye göre sıralar, konumu ve en yakın ATM'leri haritada gösterir
+    if ('geolocation' in navigator) {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        button.disabled = true;
+        button.setAttribute('aria-busy', 'true');
+        message.textContent = 'Konumunuz alınıyor…';
+        const done = () => {
+          button.disabled = false;
+          button.removeAttribute('aria-busy');
+          button.textContent = 'Konumu yenile';
+        };
+        navigator.geolocation.getCurrentPosition(
+          ({ coords }) => {
+            const me: LatLng = { lat: coords.latitude, lng: coords.longitude };
+            const sorted = items.map((li) => ({ li, d: distance(me, pos(li)) })).sort((a, b) => a.d - b.d);
+            for (const { li, d } of sorted) {
+              const badge = li.querySelector<HTMLElement>('.atm-dist')!;
+              badge.textContent = distanceText(d);
+              badge.hidden = false;
+              list.append(li); // mesafe sırasına diz
+            }
+            list.scrollTop = 0;
+            const nearest = sorted[0];
+            const far = nearest.d > 50000;
+            message.textContent = far
+              ? "Konya dışında görünüyorsunuz. Liste, Konya'daki ATM'leri size uzaklığına göre sıralıyor."
+              : `Liste size en yakın ATM'den başlıyor. En yakını: ${nearest.li.querySelector('.atm-name')?.textContent}, ${distanceText(nearest.d)}.`;
+            if (map && MarkerClass) {
+              if (userMarker) userMarker.map = null;
+              userMarker = new MarkerClass({ map, position: me, content: pinElement('me-pin'), title: 'Konumunuz', zIndex: 1000 });
+              if (far) select(nearest.li, 'map');
+              else {
+                info?.close();
+                const b = new google.maps.LatLngBounds(me);
+                for (const x of sorted.slice(0, 3)) b.extend(pos(x.li));
+                map.fitBounds(b, 48);
+                whenIdle(() => {
+                  if ((map!.getZoom() ?? 0) > 16) map!.setZoom(16);
+                  select(nearest.li, 'map');
+                });
+              }
+            }
+            done();
+          },
+          (err) => {
+            message.textContent =
+              err.code === err.PERMISSION_DENIED
+                ? 'Konum izni verilmedi. Durak, mahalle ya da ilçe adıyla arayabilirsiniz.'
+                : 'Konumunuz alınamadı. Biraz sonra yeniden deneyin ya da durak adıyla arayın.';
+            done();
+          },
+          { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
+        );
+      });
+    }
+
+    search.hidden = false;
+
+    // Harita, bölüm ekrana yaklaşınca yüklenir: sayfayı açıp aşağı inmeyen ziyaretçi için Google'a istek gitmez
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          initMap();
+        }
+      },
+      { rootMargin: '300px' },
+    );
+    io.observe(root);
+  }
+</script>
+
+<style>
+  .notice { margin: 1rem 0 0; padding: .7rem 1rem; color: var(--muted); font-size: .93rem; background: var(--brand-soft); border-radius: var(--radius-xs); max-width: 70ch; }
+  .loc-lead { max-width: 75ch; }
+  .locator :global([hidden]) { display: none !important; }
+
+  /* Betik yoksa: kart ızgarası. Betik haritayı açınca (.has-map): solda arama ve liste, sağda harita */
+  .loc-list { display: grid; gap: .7rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin: 0; padding: 0; list-style: none; }
+  .atm { display: flex; flex-direction: column; gap: .1rem; padding: .8rem 1rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+  .atm-head { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+  .atm-name { color: var(--brand-dark); line-height: 1.3; }
+  .atm-dist { flex: none; color: var(--brand); font-size: .88rem; font-weight: 700; white-space: nowrap; }
+  .atm-place { color: var(--muted); font-size: .9rem; }
+  .atm-links { display: flex; flex-wrap: wrap; gap: .15rem 1rem; margin-top: .25rem; font-size: .88rem; font-weight: 600; }
+
+  .loc-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-bottom: 1rem; }
+  .loc-search { flex: 1 1 220px; min-height: 48px; padding: .6rem .9rem; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
+  .loc-search:focus-visible { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(42, 51, 133, .2); }
+  .loc-msg { flex-basis: 100%; margin: 0; font-weight: 600; color: var(--brand-dark); }
+  .loc-msg:empty { display: none; }
+  .loc-source { margin-top: 1rem; }
+
+  .loc-map { min-height: 420px; background: var(--brand-soft); border: 1px solid var(--line); border-radius: var(--radius); z-index: 0; scroll-margin-top: 76px; }
+
+  .has-map { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: 'controls map' 'list map'; gap: 0 1.2rem; height: min(80vh, 720px); }
+  .has-map .loc-controls { grid-area: controls; }
+  .has-map .loc-map { grid-area: map; height: 100%; }
+  .has-map .loc-list { grid-area: list; display: block; overflow-y: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+  .has-map .atm { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; cursor: pointer; }
+  .has-map .atm:last-child { border-bottom: 0; }
+  .has-map .atm:hover { background: #f7f8fd; }
+  .has-map .atm:focus-visible { outline: 3px solid rgba(42, 51, 133, .45); outline-offset: -3px; }
+  .has-map .atm.is-active { background: var(--brand-soft); box-shadow: inset 4px 0 0 var(--brand); }
+
+  /* Dar ekran: arama, harita, liste alt alta; liste sayfayla birlikte kayar */
+  @media (max-width: 900px) {
+    .has-map { display: block; height: auto; }
+    .has-map .loc-map { height: 55vh; min-height: 320px; margin-bottom: 1rem; }
+    .has-map .loc-list { overflow: visible; }
+  }
+
+  /* Harita işaretleri ve açılır kutu (Google Maps bunları sayfa şablonunun dışında oluşturur).
+     Google işareti alt ortasından konuma oturtur; translateY(50%) dairenin ortasını konuma getirir. */
+  :global(.atm-pin) { display: grid; place-items: center; box-sizing: border-box; width: 26px; height: 26px; transform: translateY(50%); background: var(--brand); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 2px 6px rgba(26, 29, 51, .35); color: #fff; font: 700 12px/1 system-ui, sans-serif; cursor: pointer; }
+  :global(.me-pin) { box-sizing: border-box; width: 18px; height: 18px; transform: translateY(50%); background: #1a73e8; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 6px rgba(26, 115, 232, .2), 0 1px 4px rgba(0, 0, 0, .3); }
+  :global(.atm-pop) { display: grid; gap: .7rem; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: .93rem; line-height: 1.4; }
+  :global(.atm-pop > div) { display: flex; flex-direction: column; gap: .1rem; }
+  :global(.atm-pop .atm-name) { color: var(--brand-dark); font-weight: 700; }
+  :global(.atm-pop .atm-place) { color: var(--muted); }
+  :global(.atm-pop .atm-dist) { color: var(--brand); font-weight: 700; }
+  :global(.atm-pop .atm-links) { display: flex; flex-wrap: wrap; gap: .1rem .8rem; font-weight: 600; }
+  :global(.atm-pop a) { color: var(--brand); }
+
+  /* bilgi bölümündeki kiosk fotoğrafı: geniş ekranda sağa yaslı */
+  :global(.atm-photo) { float: right; width: min(38%, 280px); margin: .4rem 0 1rem 1.5rem; border-radius: var(--radius-sm); }
+  @media (max-width: 600px) {
+    :global(.atm-photo) { float: none; width: min(70%, 280px); margin: 0 auto 1.2rem; }
+  }
+</style>

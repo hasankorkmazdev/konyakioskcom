@@ -118,3 +118,30 @@ export interface Nedir {
   related: string[]; // başka nedir sayfalarının slug'ları
   faq: { q: string; a: string; link?: { href: string; label: string } }[];
 }
+
+/** Elkart (Konya Kart) dolum ATM'si: /elkart-dolum-noktalari/ sayfasında listelenir. */
+export interface DolumNoktasi {
+  no: number; // servis kayıtlarındaki ATM numarası; sayfada gösterilmez
+  ad: string; // durak ya da yer adı; sayfada "Konbeltaş <ad> ATM'si" olarak yazılır
+  mahalle: string; // "Mahallesi" eki olmadan
+  ilce: 'Selçuklu' | 'Meram' | 'Karatay';
+  lat: number;
+  lng: number;
+}
+
+/** Elkart dolum noktaları sayfasının metni. Harita ve liste sayfa şablonunda, verisi DolumNoktasi[]. */
+export interface DolumSayfasi {
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  notice: string; // "resmi sayfa değildir" notu
+  published: string; // YYYY-AA-GG
+  checked: string; // konum listesinin son kontrol tarihi (YYYY-AA-GG); sitemap lastmod da buradan gelir
+  photoId: string; // referanslar/konya-buyuksehir-belediyesi grubundan sayfa başı fotoğrafı
+  locator: { heading: string; text: string; source: string }; // harita ve liste bölümü
+  sections: ContentSection[]; // listeden sonra gelen bilgi bölümleri
+  officialLinks: { label: string; href: string }[]; // resmi sayfalara dış bağlantılar
+  faq: { q: string; a: string; link?: { href: string; label: string } }[];
+  cta: { title: string; text: string };
+}

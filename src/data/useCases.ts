@@ -223,7 +223,7 @@ export const useCases: UseCase[] = [
           { label: 'Güvenlik', text: 'güvenlik kamerası ve kasa alarmı' },
           { label: 'Uzaktan izleme', text: 'cihazın çalışıp çalışmadığı, kâğıt ve kasa durumu merkezden görülür' },
         ],
-        after: ['Konya Kart için kurduğumuz 58 dış mekân kiosku bu yapıyla 7/24 çalışıyor ve günde yaklaşık 60.000 işlem yapıyor.'],
+        after: ['Konya Kart için kurduğumuz 68 dış mekân kiosku bu yapıyla 7/24 çalışıyor ve günde yaklaşık 60.000 işlem yapıyor.'],
       },
       {
         heading: 'Belediye bilgilendirme ve yönlendirme kiosku',
@@ -237,7 +237,8 @@ export const useCases: UseCase[] = [
         heading: 'Belediye kiosk projelerimiz',
         paragraphs: ['Belediyeler ve su idareleri için kurduğumuz cihazlardan bazıları:'],
         list: [
-          { label: 'Konya Büyükşehir Belediyesi', text: '58 Konya Kart dolum ve satış kiosku; dış mekân kabinli, 7/24, günde yaklaşık 60.000 işlem', href: '/referanslar/konya-buyuksehir-belediyesi/' },
+          { label: 'Konya Büyükşehir Belediyesi', text: '68 Konya Kart dolum ve satış kiosku; dış mekân kabinli, 7/24, günde yaklaşık 60.000 işlem', href: '/referanslar/konya-buyuksehir-belediyesi/' },
+          { text: "Konya Kart (Elkart) dolum kiosklarının durak ve mahalle listesi", href: '/elkart-dolum-noktalari/' },
           { label: 'Adıyaman Belediyesi', text: '3 akıllı vezne; fatura, su kartı, Yaman Kart yükleme ve kart satışı tek cihazda, iki kurum için iki POS', href: '/referanslar/adiyaman-belediyesi/' },
           { label: 'Ordu Büyükşehir Belediyesi OSKİ', text: 'su faturası ödeme ve EKS kontör yükleme yapan 8 kredi kartlı kiosk', href: '/referanslar/ordu-oski/' },
           { label: 'KOSKİ', text: 'Konya su idaresi için nakit ve kredi kartlı su bedeli tahsilat kioskları', href: '/referanslar/koski/' },
@@ -281,7 +282,7 @@ export const useCases: UseCase[] = [
           'Kurulum: Türkiye genelinde yerinde montaj, elektrik ve ağ bağlantısı, personel eğitimi.',
           'Bakım ve servis: uzaktan izleme ve yerinde servis.',
         ],
-        after: ["Konya Kart projesinde 58 kiosk üç etapta kuruldu: 2022'de test cihazı, 2023'te 30 kiosk, 2024'te 28 kiosk. Bakım ve servisini Express Bilgisayar'ın yazılım şirketi Gora Yazılım yürütüyor."],
+        after: ["Konya Kart projesinde bugün 68 kiosk çalışıyor. İlk kurulumlar 2022'de test cihazı, 2023'te 30 kiosk ve 2024'te 28 kiosk olarak yapıldı. Bakım ve servisini Express Bilgisayar'ın yazılım şirketi Gora Yazılım yürütüyor."],
       },
       {
         heading: 'Belediye kiosku fiyatı neye göre değişir?',
@@ -598,9 +599,9 @@ export const useCases: UseCase[] = [
     slug: 'ulasim-karti-dolum-kiosku',
     name: 'Ulaşım Kartı Dolum Kiosku',
     title: 'Ulaşım Kartı Dolum Kiosku | Bakiye ve Abonman – Vectanom',
-    description: "Belediye ve ulaşım şirketleri için kart dolum kiosku: nakit ve kredi kartıyla bakiye, abonman yükleme ve yeni kart satışı. Konya'da 58 cihazla çalışıyor.",
+    description: "Belediye ve ulaşım şirketleri için kart dolum kiosku: nakit ve kredi kartıyla bakiye, abonman yükleme ve yeni kart satışı. Konya'da 68 cihazla çalışıyor.",
     h1: 'Ulaşım Kartı Dolum ve Satış Kiosku',
-    intro: "Ulaşım kartı dolum kiosku, yolcunun toplu taşıma kartına gişeye uğramadan bakiye ve abonman yüklediği, bakiyesini sorguladığı ve yeni kart satın aldığı self servis cihazdır. Kâğıt para ve kredi kartıyla ödeme alır; bozuk para birimi isteğe bağlı olarak eklenir. Ürettiğimiz kart dolum kioskları, Konya Büyükşehir Belediyesi'nin Konya Kart (Elkart) sisteminde 58 cihazla 7/24 hizmet veriyor.",
+    intro: "Ulaşım kartı dolum kiosku, yolcunun toplu taşıma kartına gişeye uğramadan bakiye ve abonman yüklediği, bakiyesini sorguladığı ve yeni kart satın aldığı self servis cihazdır. Kâğıt para ve kredi kartıyla ödeme alır; bozuk para birimi isteğe bağlı olarak eklenir. Ürettiğimiz kart dolum kioskları, Konya Büyükşehir Belediyesi'nin Konya Kart (Elkart) sisteminde 68 cihazla 7/24 hizmet veriyor.",
     sections: [
       {
         heading: 'Kart dolum kiosku hangi işlemleri yapar?',
@@ -615,7 +616,7 @@ export const useCases: UseCase[] = [
         heading: 'Hangi ödeme yöntemleriyle çalışır?',
         list: [
           { label: 'Kâğıt para', text: 'Tüm Türk lirası banknotları kabul edilebilir. Kurum, hangi banknotların alınacağını ayarlardan seçer.' },
-          { label: 'Bozuk para', text: 'İsteğe bağlı birimdir. Konya Kart projesinde test cihazı bozuk para birimiyle, seri kurulumdaki 58 kiosk bu birim olmadan üretildi.' },
+          { label: 'Bozuk para', text: "İsteğe bağlı birimdir. Konya Kart projesinde test cihazı bozuk para birimiyle, 2023 ve 2024'te kurulan 58 seri kiosk bu birim olmadan üretildi." },
           { label: 'Kredi kartı', text: 'POS birimi temassız, çipli ve manyetik şeritli kartlarla ödeme alır.' },
           { label: 'Para üstü', text: "Kiosk para üstü verebilir. Kurum isterse bu özellik kapatılır; Konya'da belediye para üstünü kapalı tutuyor." },
         ],
@@ -675,12 +676,13 @@ export const useCases: UseCase[] = [
         },
       },
       {
-        heading: 'Konya Kart deneyimimiz: 58 kiosk',
+        heading: 'Konya Kart deneyimimiz: 68 kiosk',
         paragraphs: [
-          "Konya Büyükşehir Belediyesi'nin Konya Kart (Elkart) projesinde Nisan 2022'de bozuk para birimi dahil tam donanımlı bir test cihazı sahaya kondu; ardından Eylül 2023'te 30, Ekim 2024'te 28 kiosk kuruldu. Kiosklar başta Bosna Hersek, Eski Sanayi, Kültürpark ve Kayalı Park olmak üzere toplu taşıma duraklarında günde yaklaşık 60.000 işlem yapıyor.",
+          "Konya Büyükşehir Belediyesi'nin Konya Kart (Elkart) projesinde Nisan 2022'de bozuk para birimi dahil tam donanımlı bir test cihazı sahaya kondu; ardından Eylül 2023'te 30, Ekim 2024'te 28 kiosk kuruldu. Sonraki kurulumlarla sahadaki kiosk sayısı 68'e ulaştı. Kiosklar başta Bosna Hersek, Eski Sanayi, Kültürpark ve Kayalı Park olmak üzere toplu taşıma duraklarında günde yaklaşık 60.000 işlem yapıyor.",
         ],
         list: [
           { text: 'Konya Kart projesinin ayrıntıları ve fotoğrafları', href: '/referanslar/konya-buyuksehir-belediyesi/' },
+          { text: "Elkart dolum noktaları: 68 kioskun durak ve mahalle listesi", href: '/elkart-dolum-noktalari/' },
           { text: 'Tüm referanslarımız', href: '/referanslar/' },
         ],
       },
@@ -702,7 +704,7 @@ export const useCases: UseCase[] = [
     faq: [
       { q: 'Kart dolum kiosku nedir?', a: 'Yolcunun ulaşım kartına gişeye uğramadan bakiye ve abonman yüklediği, bakiyesini sorguladığı ve yeni kart aldığı self servis cihazdır.' },
       { q: 'Kart dolum kiosku hangi ödeme yöntemlerini kabul eder?', a: 'Kâğıt para ve kredi kartı (temassız, çipli, manyetik şeritli). Bozuk para birimi isteğe bağlı olarak eklenir.' },
-      { q: 'Bozuk para birimi şart mı?', a: 'Hayır. Konya Kart projesindeki 58 seri kiosk bozuk para birimi olmadan kuruldu; ödeme kâğıt para ve kredi kartıyla alınıyor.' },
+      { q: 'Bozuk para birimi şart mı?', a: "Hayır. Konya Kart projesinde 2023 ve 2024'te kurulan 58 seri kiosk bozuk para birimi olmadan kuruldu; ödeme kâğıt para ve kredi kartıyla alınıyor." },
       { q: 'Kiosk para üstü verir mi?', a: 'Verebilir. Para üstü kurumun tercihine göre açılır ya da kapatılır.' },
       { q: 'Abonman yüklemek için kimlik doğrulaması gerekir mi?', a: 'Hayır. Abonman seçeneği vizeli kartlarda açılır; yolcunun ayrıca kimlik göstermesi gerekmez.' },
       { q: 'Kiosk yeni ulaşım kartı satabilir mi?', a: 'Evet. Kiosk 500 kartlık haznesinden yeni kart verir.' },
@@ -796,7 +798,7 @@ export const useCases: UseCase[] = [
         ],
         list: [
           { text: 'Tahsilat kiosku referanslarımız', href: '/referanslar/' },
-          { text: 'Ulaşım kartı dolum kiosku: Konya Kart projesinde 58 cihaz', href: '/kullanim-alanlari/ulasim-karti-dolum-kiosku/' },
+          { text: 'Ulaşım kartı dolum kiosku: Konya Kart projesinde 68 cihaz', href: '/kullanim-alanlari/ulasim-karti-dolum-kiosku/' },
           { text: 'Fatura ödeme kiosku', href: '/kullanim-alanlari/fatura-odeme-kiosku/' },
         ],
       },
