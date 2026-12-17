@@ -219,6 +219,10 @@ export const references: Reference[] = [
   {
     // Kullanıcı (17 Aralık 2026): 8 kiosk üretilip OSKİ'ye teslim edildi; 2'si Şahincili ve Cumhuriyet'te kuruldu, 6'sı sahaya
     // monte edilecek. Yeni noktalar kuruldukça "OSKİ kiosku nerede?" listesini, intro'yu, description'ı ve SSS'yi güncelle.
+    // Mahalle, ilçe ve planlanan noktalar OSKİ'nin 17 Aralık 2026 Instagram duyurusundan (reel DhCenagIFoG): ilk noktalar
+    // Altınordu Şahincili ve Cumhuriyet; planlanan: Fatsa Mustafa Kemal Paşa ve Dolunay, Ünye Kaledere ve Atatürk, Gölköy Kuşluvan.
+    // Ödeme: nakit yok; POS banka kartı ve kredi kartı alır (OSKİ duyurusu ve kullanıcı, 17 Aralık 2026).
+    // Reel sayfada iframe ile gösteriliyor (video OSKİ'nin hesabında kalıyor). Fotoğraf 2–4 bu videodan kesilen kareler.
     // oski.gov.tr/odemenoktalari haritasındaki "OSKİ KİOSK" noktaları (şube müdürlükleri vb.) bizim kurduğumuz kiosklar değil; yazılmaz.
     // Donanım ve yazılım (kullanıcı): 21 inç ekran, fiş yazıcısı; kabin ve saçak bizim üretim; Gora Yazılım Vezne Tahsilat Yazılımı,
     // OSKİ sistemine anlık bağlı; yangın, darbe ve vandalizm alarmı, uzaktan izleme. Kamera, POS, "OSKİ Dijital İşlem Merkezi 7/24"
@@ -233,7 +237,7 @@ export const references: Reference[] = [
     title: 'Ordu OSKİ Kiosku: Fatura Ödeme, Su Kartı Yükleme | Vectanom',
     description: "OSKİ için ürettiğimiz 8 kioskta su fatura sorgulama, fatura ödeme, su kartı yüklemesi. İlk 2 kiosk Ordu'da Şahincili ve Cumhuriyet'te kuruldu.",
     h1: 'Ordu OSKİ Kioskları: Su Faturası Ödeme, Borç Sorgulama ve Su Kartı Yükleme',
-    intro: "Ordu Büyükşehir Belediyesi OSKİ (Ordu Su ve Kanalizasyon İdaresi) için 8 kiosk ürettik. Abone bu kiosklarda su faturasını öder, borcunu sorgular ve su kartına yükleme yapar; ödeme kredi kartıyla alınır, kiosk fiş verir. İlk iki kiosk Şahincili ve Cumhuriyet'te kuruldu, 6 kiosk daha sahaya monte edilecek.",
+    intro: "Ordu Büyükşehir Belediyesi OSKİ (Ordu Su ve Kanalizasyon İdaresi) için 8 kiosk ürettik. Abone bu kiosklarda su faturasını öder, borcunu sorgular ve su kartına yükleme yapar; ödeme banka kartı veya kredi kartıyla alınır, kiosk fiş verir. İlk iki kiosk Altınordu'da Şahincili ve Cumhuriyet mahallelerinde kuruldu, 6 kiosk daha sahaya monte edilecek.",
     facts: [
       { value: '8', label: 'kiosk' },
       { value: '3', label: 'işlem tek cihazda' },
@@ -249,16 +253,18 @@ export const references: Reference[] = [
       },
       {
         heading: "Ordu'da OSKİ kioskları nerede?",
-        paragraphs: ["8 kioskun tamamını OSKİ'ye teslim ettik. İlk iki kiosk şu noktalarda kuruldu:"],
-        list: ['Şahincili', 'Cumhuriyet'],
-        after: ['Kalan 6 kiosk da sahaya monte edilecek.'],
+        paragraphs: ["8 kioskun tamamını OSKİ'ye teslim ettik. OSKİ'nin 17 Aralık 2026 tarihli duyurusuna göre ilk iki kiosk Altınordu'da hizmete girdi:"],
+        list: ['Altınordu, Şahincili Mahallesi', 'Altınordu, Cumhuriyet Mahallesi'],
+        after: [
+          "Kalan kiosklar sahaya monte edilecek. OSKİ'nin duyurusuna göre sıradaki kurulumlar Fatsa'da Mustafa Kemal Paşa ve Dolunay, Ünye'de Kaledere ve Atatürk, Gölköy'de Kuşluvan mahallelerinde planlanıyor.",
+        ],
       },
       {
         heading: 'OSKİ kioskunda neler yapılır?',
         list: [
-          { label: 'Su faturası ödeme', text: 'Abone su faturasını kredi kartıyla öder.' },
-          { label: 'Borç sorgulama', text: "Abonenin güncel borcu OSKİ'nin sisteminden alınır ve ekranda görünür." },
-          { label: 'Su kartı yükleme', text: 'Kartlı (ön ödemeli, EKS) su sayacının kartına yükleme yapılır.' },
+          { label: 'Su faturası ödeme', text: 'Abone su faturasını banka kartı veya kredi kartıyla öder.' },
+          { label: 'Borç sorgulama', text: "Abone borcunu TC kimlik numarası, abone numarası ya da sicil numarasıyla sorgular. Güncel borç OSKİ'nin sisteminden alınır ve ekranda görünür." },
+          { label: 'Su kartı yükleme', text: 'Kartlı (ön ödemeli, EKS) su sayacının kartına yükleme yapılır. Yüklenecek tutar hazır tutar düğmelerinden seçilir ya da tuş takımıyla girilir.' },
           { label: 'Fiş', text: 'İşlem bitince kiosk yazıcıdan fiş verir.' },
         ],
       },
@@ -269,8 +275,8 @@ export const references: Reference[] = [
         ],
       },
       {
-        heading: 'Ödeme yalnızca kredi kartıyla',
-        paragraphs: ['Kiosklarda nakit birimi yok; ödeme yalnızca kredi kartıyla alınıyor.'],
+        heading: 'Ödeme banka kartı veya kredi kartıyla',
+        paragraphs: ['Kiosklarda nakit birimi yok. Ödeme, banka kartı ve kredi kartı kabul eden POS cihazından alınıyor.'],
       },
       {
         heading: 'Donanım ve güvenlik',
@@ -279,7 +285,7 @@ export const references: Reference[] = [
           rows: [
             ['Kabin', 'Saçaklı dış mekân kabini, OSKİ renkleri ve logolarıyla'],
             ['Ekran', '21 inç'],
-            ['Ödeme', 'Kredi kartı POS cihazı'],
+            ['Ödeme', 'Banka kartı ve kredi kartı kabul eden POS cihazı'],
             ['Su kartı', 'Kartlı su sayacının (EKS) kartını okuyup yükleyen kart birimi'],
             ['Yazıcı', 'Fiş yazıcısı'],
             ['Alarm', 'Yangın, darbe ve vandalizm durumunda alarm verir'],
@@ -302,14 +308,20 @@ export const references: Reference[] = [
     ],
     faq: [
       { q: 'Ordu OSKİ kiosklarında hangi işlemler yapılır?', a: 'Su faturası ödenir, borç sorgulanır ve kartlı su sayacının kartına yükleme yapılır. İşlem sonunda kiosk fiş verir.' },
-      { q: 'OSKİ kiosku nerede?', a: "İlk iki kiosk Şahincili ve Cumhuriyet'te kuruldu. Teslim edilen 6 kiosk daha sahaya monte edilecek." },
-      { q: 'OSKİ su kartı kioskta yüklenir mi?', a: 'Evet. Kartlı (ön ödemeli) su sayacının kartı kioskta yüklenir; ödeme kredi kartıyla alınır.' },
-      { q: 'OSKİ kiosklarında nakitle ödeme yapılır mı?', a: 'Hayır. Kiosklarda nakit birimi yok; ödeme yalnızca kredi kartıyla alınır.' },
+      { q: 'OSKİ kiosku nerede?', a: "İlk iki kiosk Altınordu'da Şahincili ve Cumhuriyet mahallelerinde kuruldu. OSKİ'nin duyurusuna göre sıradaki kiosklar Fatsa'da Mustafa Kemal Paşa ve Dolunay, Ünye'de Kaledere ve Atatürk, Gölköy'de Kuşluvan mahallelerine kurulacak." },
+      { q: 'OSKİ su kartı kioskta yüklenir mi?', a: 'Evet. Kartlı (ön ödemeli) su sayacının kartı kioskta yüklenir; ödeme banka kartı veya kredi kartıyla alınır.' },
+      { q: 'OSKİ kiosklarında nakitle ödeme yapılır mı?', a: 'Hayır. Kiosklarda nakit birimi yok; ödeme banka kartı veya kredi kartıyla alınır.' },
       { q: "Kioskta ödenen fatura OSKİ'nin sistemine hemen geçer mi?", a: "Evet. Kiosklar OSKİ'nin abone sistemine anlık bağlı; borç bilgisi sistemden o an okunur, ödeme de aynı anda sisteme işlenir." },
       { q: 'Su kartı (EKS) nedir?', a: 'Kartlı su sayacı (EKS) kullanan abone suyu önceden öder ve kartına yükler. Kioskta bu yükleme abonenin sayaç kartına yapılır.' },
       { q: "Ordu'da kaç OSKİ kiosku var?", a: "8 kiosk üretip OSKİ'ye teslim ettik. Bunların 2'si kuruldu, 6'sı sahaya monte edilecek." },
       { q: 'OSKİ kiosklarını kim üretti?', a: "Kioskları, dış mekân kabinlerini ve saçaklarını Vectanom (Express Bilgisayar) üretti. Kiosklar, Express Bilgisayar'ın yazılım şirketi Gora Yazılım'ın Vezne Tahsilat Yazılımı ile çalışıyor." },
     ],
+    embed: {
+      src: 'https://www.instagram.com/reel/DhCenagIFoG/embed/',
+      href: 'https://www.instagram.com/reel/DhCenagIFoG/',
+      title: "OSKİ'nin tanıtım videosu: kiosk dönemi başladı",
+      caption: "OSKİ, su faturası ödeme, borç sorgulama ve su kartı yükleme yapılan kiosklarını 17 Aralık 2026'da bu videoyla duyurdu.",
+    },
   },
   { slug: 'necmettin-erbakan-universitesi', name: 'Necmettin Erbakan Üniversitesi', group: 'referanslar/necmettin-erbakan-universitesi', note: 'Üniversite kiosk projesi' },
   { slug: 'cukurova-havalimani', name: 'Çukurova Uluslararası Havalimanı', group: 'referanslar/cukurova-havalimani', note: 'Havalimanı kiosk projesi', useCases: ['havalimani-check-in-kiosku'] },
