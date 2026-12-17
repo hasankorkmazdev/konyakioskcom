@@ -71,6 +71,18 @@ export interface Reference {
   facts?: { value: string; label: string }[]; // başlığın altındaki rakam şeridi, örn. { value: '58', label: 'kiosk' }
   sections?: ContentSection[];
   faq?: { q: string; a: string }[];
+  embed?: ReferenceEmbed; // kurumun kendi paylaşımı (Instagram reel); proje bölümlerinin ardından iframe ile gösterilir
+}
+
+/**
+ * Kurumun sosyal medya paylaşımı. Video kurumun hesabında kalır, biz yalnızca iframe ile gösterip kaynağa bağlantı veririz.
+ * iframe'in içi Instagram'ındır (kendi betiği ve çerezleri); sayfamıza JavaScript eklenmez, loading="lazy" ile geç yüklenir.
+ */
+export interface ReferenceEmbed {
+  src: string; // https://www.instagram.com/reel/<kod>/embed/
+  href: string; // özgün paylaşım adresi
+  title: string; // bölüm başlığı (H2) ve iframe title
+  caption: string; // iframe'in altındaki açıklama
 }
 
 export interface UseCase {

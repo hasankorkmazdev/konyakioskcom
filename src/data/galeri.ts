@@ -36,6 +36,10 @@ const altOverrides: Record<string, string> = {
   'konya-buyuksehir-belediyesi-tahsilat-kiosku-3': 'Konya Kart dolum kioskunun ön yüzü: ekran, kart haznesi ve kredi kartı POS birimi',
   'konya-buyuksehir-belediyesi-tahsilat-kiosku-4': 'Konya Kart dolum kiosku, yan görünüm',
   'ordu-oski-kiosku-1': 'Ordu OSKİ Dijital İşlem Merkezi kiosku: su faturası ödeme, borç sorgulama ve su kartı yükleme',
+  // 2–4: OSKİ'nin 17 Aralık 2026 tanıtım videosundan kesilen kareler (başkan adı geçen alt şeritsiz; 4'te abone ve sayaç no bulanık)
+  'ordu-oski-kiosku-2': 'OSKİ kioskunun yan paneli: su faturası öde, borç sorgula, su kartı yükle',
+  'ordu-oski-kiosku-3': 'OSKİ kiosku ekranı: TC kimlik, abone ya da sicil numarasıyla borç sorgulama',
+  'ordu-oski-kiosku-4': 'OSKİ kiosku ekranı: su kartına yüklenecek tutarın seçilmesi',
 };
 
 function altFor(title: string, id: string): string {

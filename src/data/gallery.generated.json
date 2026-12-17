@@ -332,6 +332,21 @@
     "id": "ordu-oski-kiosku-1",
     "w": 852,
     "h": 1185
+   },
+   {
+    "id": "ordu-oski-kiosku-2",
+    "w": 675,
+    "h": 1200
+   },
+   {
+    "id": "ordu-oski-kiosku-3",
+    "w": 675,
+    "h": 1200
+   },
+   {
+    "id": "ordu-oski-kiosku-4",
+    "w": 675,
+    "h": 1200
    }
   ],
   "referanslar/sivas-belediyesi": [

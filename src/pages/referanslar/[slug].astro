@@ -25,6 +25,7 @@ const related = useCases.filter((u) => r.useCases?.includes(u.slug));
 const others = references.filter((x) => x.slug !== r.slug);
 const description = r.description ?? `${r.name} kiosk projesi: ${r.note}.${photos.length ? ' Yerinde çekilmiş proje fotoğrafları' : ' Projede kullanılan kiosk çözümleri'} – Vectanom.`;
 const faq = r.faq ?? [];
+const embed = r.embed;
 ---
 
 <Base
@@ -49,6 +50,18 @@ const faq = r.faq ?? [];
         </dl>
       )}
       {r.sections && <ContentSections sections={r.sections} />}
+    </Section>
+  )}
+
+  {embed && (
+    <Section title={embed.title} width="narrow">
+      <figure class="ref-embed">
+        {/* scrolling="no" eskimiş sayılır ama Instagram gömmesinin kaydırma çubuğunu yalnızca o gizliyor */}
+        <iframe src={embed.src} title={embed.title} loading="lazy" scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <figcaption>
+          {embed.caption} <a href={embed.href} rel="noopener" target="_blank">Paylaşımı Instagram'da açın</a>
+        </figcaption>
+      </figure>
     </Section>
   )}
 
@@ -83,5 +96,9 @@ const faq = r.faq ?? [];
   .facts { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin: 0 0 2rem; }
   .facts div { display: flex; flex-direction: column-reverse; padding: .9rem 1rem; text-align: center; background: var(--brand-soft); border-radius: var(--radius); }
   .facts dt { color: var(--muted); font-size: .93rem; }
+  /* Instagram reel gömmesi: içerik 343–360 px genişlikte yaklaşık 650 px yüksekliğe sığıyor, iframe kendini boyutlandırmıyor */
+  .ref-embed { max-width: 360px; margin: 0 auto; }
+  .ref-embed iframe { display: block; width: 100%; height: 660px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+  .ref-embed figcaption { margin-top: .7rem; color: var(--muted); font-size: .93rem; text-align: center; }
   .facts dd { margin: 0; color: var(--brand-dark); font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
 </style>
