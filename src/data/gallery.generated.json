@@ -327,6 +327,13 @@
     "h": 1200
    }
   ],
+  "referanslar/ordu-oski": [
+   {
+    "id": "ordu-oski-kiosku-1",
+    "w": 852,
+    "h": 1185
+   }
+  ],
   "referanslar/sivas-belediyesi": [
    {
     "id": "sivas-belediyesi-tahsilat-kiosku-1",

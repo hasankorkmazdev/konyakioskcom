@@ -239,7 +239,7 @@ export const useCases: UseCase[] = [
         list: [
           { label: 'Konya Büyükşehir Belediyesi', text: '58 Konya Kart dolum ve satış kiosku; dış mekân kabinli, 7/24, günde yaklaşık 60.000 işlem', href: '/referanslar/konya-buyuksehir-belediyesi/' },
           { label: 'Adıyaman Belediyesi', text: '3 akıllı vezne; fatura, su kartı, Yaman Kart yükleme ve kart satışı tek cihazda, iki kurum için iki POS', href: '/referanslar/adiyaman-belediyesi/' },
-          { label: 'Ordu Büyükşehir Belediyesi OSKİ', text: 'su faturası ödeme ve EKS kontör yükleme yapan 8 kredi kartlı kiosk', href: '/referanslar/ordu-oski/' },
+          { label: 'Ordu Büyükşehir Belediyesi OSKİ', text: 'su faturası ödeme, borç sorgulama ve su kartı yükleme yapan 8 kredi kartlı kiosk', href: '/referanslar/ordu-oski/' },
           { label: 'KOSKİ', text: 'Konya su idaresi için nakit ve kredi kartlı su bedeli tahsilat kioskları', href: '/referanslar/koski/' },
           { label: 'KASKİ', text: 'Kahramanmaraş su idaresi için tahsilat kiosku', href: '/referanslar/kaski/' },
           { label: 'Sivas Belediyesi', text: 'nakit ve kredi kartlı tahsilat kioskları', href: '/referanslar/sivas-belediyesi/' },
@@ -588,7 +588,8 @@ export const useCases: UseCase[] = [
       { q: 'Fatura ödeme kiosku nedir?', a: 'Abonenin fatura veya borcunu sorgulayıp kredi kartı ya da nakitle kendi başına ödediği dokunmatik ekranlı cihazdır.' },
       { q: 'Kurumumuzun tahsilat yazılımıyla çalışır mı?', a: 'Fatura ve borç bilgisi kurumun kendi yazılımından alınır. Entegrasyon imkânlarına göre birlikte değerlendirme yapılır.' },
       { q: 'Fatura ödeme kioskunda hangi ödeme yöntemleri kullanılabilir?', a: 'Kredi kartı / POS ve nakit gibi seçenekler kurumun tahsilat altyapısına göre belirlenir.' },
-      { q: 'Hangi kurumlara tahsilat kiosku sağladınız?', a: "KOSKİ, KASKİ, Sivas ve Iğdır belediyeleri için tahsilat kioskları, Adıyaman Belediyesi için akıllı vezne kurduk. Ordu Büyükşehir Belediyesi OSKİ için su faturası ödeme ve EKS kontör yükleme yapan 8 kiosk kurulmaktadır.", link: { href: '/kullanim-alanlari/belediye-siramatik-kiosku/', label: 'Belediye kioskları' } },
+      { q: 'Hangi kurumlara tahsilat kiosku sağladınız?', a: "KOSKİ, KASKİ, Sivas ve Iğdır belediyeleri için tahsilat kioskları, Adıyaman Belediyesi için akıllı vezne kurduk. Ordu Büyükşehir Belediyesi OSKİ için de su faturası ödeme, borç sorgulama ve su kartı yükleme yapan 8 kiosk ürettik; ilk ikisi kuruldu.", link: { href: '/kullanim-alanlari/belediye-siramatik-kiosku/', label: 'Belediye kioskları' } },
+      { q: 'Su kartı yükleme kiosku da yapıyor musunuz?', a: "Evet. Ordu Büyükşehir Belediyesi OSKİ için ürettiğimiz kiosklarda abone su faturasını öder, borcunu sorgular ve kartlı su sayacının kartına yükleme yapar. Kiosklar OSKİ'nin abone sistemine anlık bağlı çalışır.", link: { href: '/referanslar/ordu-oski/', label: 'Ordu OSKİ kiosk projesi' } },
       { q: 'Fatura ödeme kiosku fiyatı nedir?', a: 'Fiyat; model, donanım (POS, okuyucu, yazıcı) ve adede göre değişir. İhtiyacınızı iletin, size özel teklif hazırlayalım.' },
     ],
   },
