@@ -19,6 +19,7 @@ const titles: Record<string, { title: string; blurb: string }> = {
   'referanslar/kaski': { title: 'KASKİ', blurb: 'Kiosk tahsilat sistemi.' },
   'referanslar/sivas-belediyesi': { title: 'Sivas Belediyesi', blurb: 'Kiosk tahsilat sistemi.' },
   'referanslar/igdir-belediyesi': { title: 'Iğdır Belediyesi', blurb: 'Kiosk tahsilat sistemi.' },
+  'referanslar/ordu-oski': { title: 'Ordu OSKİ', blurb: 'Su faturası ödeme, borç sorgulama ve su kartı yükleme kioskları.' },
 };
 
 const words: Record<string, string> = {
@@ -34,6 +35,7 @@ const altOverrides: Record<string, string> = {
   'konya-buyuksehir-belediyesi-tahsilat-kiosku-2': 'Gece aydınlatmasıyla Elkart dolum ve satış noktası kiosku',
   'konya-buyuksehir-belediyesi-tahsilat-kiosku-3': 'Konya Kart dolum kioskunun ön yüzü: ekran, kart haznesi ve kredi kartı POS birimi',
   'konya-buyuksehir-belediyesi-tahsilat-kiosku-4': 'Konya Kart dolum kiosku, yan görünüm',
+  'ordu-oski-kiosku-1': 'Ordu OSKİ Dijital İşlem Merkezi kiosku: su faturası ödeme, borç sorgulama ve su kartı yükleme',
 };
 
 function altFor(title: string, id: string): string {
@@ -95,13 +97,13 @@ export const productPhotoGroups: Record<string, string[]> = {
 /** Kullanım alanı sayfası -> gösterilecek galeri grupları */
 export const useCasePhotoGroups: Record<string, string[]> = {
   'self-servis-siparis-kiosku': ['urunler/self-servis-kiosk'],
-  'belediye-siramatik-kiosku': ['urunler/tahsilat-kabini', 'urunler/odeme-kiosku', 'referanslar/koski', 'referanslar/sivas-belediyesi', 'referanslar/igdir-belediyesi'],
+  'belediye-siramatik-kiosku': ['urunler/tahsilat-kabini', 'urunler/odeme-kiosku', 'referanslar/koski', 'referanslar/sivas-belediyesi', 'referanslar/igdir-belediyesi', 'referanslar/ordu-oski'],
   'hastane-kiosk': ['urunler/dikey-kiosk', 'urunler/standart-kiosk'],
   'havalimani-check-in-kiosku': ['urunler/dikey-kiosk', 'urunler/standart-kiosk'],
   'kutuphane-kiosku': ['urunler/kutuphane-kiosk'],
   'bilgilendirme-kiosku': ['urunler/yatay-kiosk', 'urunler/standart-kiosk'],
   'otopark-odeme-kiosku': ['urunler/odeme-kiosku', 'urunler/tahsilat-kabini'],
-  'fatura-odeme-kiosku': ['urunler/odeme-kiosku', 'referanslar/koski'],
+  'fatura-odeme-kiosku': ['urunler/odeme-kiosku', 'referanslar/koski', 'referanslar/ordu-oski'],
   'ulasim-karti-dolum-kiosku': ['referanslar/konya-buyuksehir-belediyesi'],
   'yiyecek-icecek-otomati-kiosku': ['urunler/self-servis-kiosk', 'urunler/odeme-kiosku'],
   // Görseller gorsel-kaynak/urunler/doviz-altin-atm/ klasörüne konup `npm run gorsel` çalıştırılınca kendiliğinden görünür

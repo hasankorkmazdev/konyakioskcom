@@ -217,58 +217,98 @@ export const references: Reference[] = [
     ],
   },
   {
-    // Kullanıcı (28 Kasım 2026): 8 kiosk "bu hafta kurulacak"; yalnız kredi kartı, nakit yok. Metin bu yüzden "kurmaktadır" ve
-    // zamandan bağımsız geniş zamanla yazıldı. Kurulum bitince intro ve SSS'yi geçmiş zamana çevir, kurulum noktalarını ekle.
-    // Fotoğraflar gelince gorsel-kaynak/referanslar/ordu-oski/ klasörüne konur. Logo: ordu.bel.tr footer-logo.png (lacivert, orijinal
-    // renk) ile oski.gov.tr mainlogo.png renkleri değiştirilmeden yan yana birleştirildi (logolar/ordu-oski.png), beyaz zemin.
-    // Ordu'da su faturası ve EKS kontör dolumunu belediyeye bağlı OSKİ yürütüyor (oski.gov.tr "Ödeme ve EKS kontör dolum noktaları").
+    // Kullanıcı (17 Aralık 2026): 8 kiosk üretilip OSKİ'ye teslim edildi; 2'si Şahincili ve Cumhuriyet'te kuruldu, 6'sı sahaya
+    // monte edilecek. Yeni noktalar kuruldukça "OSKİ kiosku nerede?" listesini, intro'yu, description'ı ve SSS'yi güncelle.
+    // oski.gov.tr/odemenoktalari haritasındaki "OSKİ KİOSK" noktaları (şube müdürlükleri vb.) bizim kurduğumuz kiosklar değil; yazılmaz.
+    // Donanım ve yazılım (kullanıcı): 21 inç ekran, fiş yazıcısı; kabin ve saçak bizim üretim; Gora Yazılım Vezne Tahsilat Yazılımı,
+    // OSKİ sistemine anlık bağlı; yangın, darbe ve vandalizm alarmı, uzaktan izleme. Kamera, POS, "OSKİ Dijital İşlem Merkezi 7/24"
+    // ve "Su faturası öde, Borç sorgula, Su kartı yükle" yazıları fotoğrafta görünüyor. Fotoğrafın sol kenarındaki kişi ve yerdeki
+    // çekiç kırpıldı. Logo: ordu.bel.tr footer-logo.png (lacivert, orijinal renk) ile oski.gov.tr mainlogo.png renkleri
+    // değiştirilmeden yan yana birleştirildi (logolar/ordu-oski.png), beyaz zemin.
     slug: 'ordu-oski',
     name: 'Ordu Büyükşehir Belediyesi OSKİ',
     group: 'referanslar/ordu-oski',
-    note: 'Su faturası ödeme ve EKS kontör yükleme yapan 8 kredi kartlı kiosk',
+    note: 'Su faturası ödeme, borç sorgulama ve su kartı yükleme yapan 8 kiosk',
     useCases: ['fatura-odeme-kiosku', 'belediye-siramatik-kiosku'],
-    title: 'Ordu OSKİ Fatura Ödeme ve EKS Kontör Kiosku | Vectanom',
-    description: 'Vectanom, Ordu Büyükşehir Belediyesi OSKİ için 8 kiosk kurmaktadır: su faturası ödeme ve kartlı su sayacına EKS kontör yükleme, yalnızca kredi kartıyla.',
-    h1: 'Ordu Büyükşehir Belediyesi OSKİ – Fatura Ödeme ve EKS Kontör Kioskları',
-    intro: 'Vectanom, Ordu Büyükşehir Belediyesi OSKİ (Ordu Su ve Kanalizasyon İdaresi) için 8 kiosk kurmaktadır. Kiosklarda su faturası ödenir ve kartlı su sayacına (EKS) kontör yüklenir. Ödeme yalnızca kredi kartıyla alınır.',
+    title: 'Ordu OSKİ Kiosku: Fatura Ödeme, Su Kartı Yükleme | Vectanom',
+    description: "OSKİ için ürettiğimiz 8 kioskta su fatura sorgulama, fatura ödeme, su kartı yüklemesi. İlk 2 kiosk Ordu'da Şahincili ve Cumhuriyet'te kuruldu.",
+    h1: 'Ordu OSKİ Kioskları: Su Faturası Ödeme, Borç Sorgulama ve Su Kartı Yükleme',
+    intro: "Ordu Büyükşehir Belediyesi OSKİ (Ordu Su ve Kanalizasyon İdaresi) için 8 kiosk ürettik. Abone bu kiosklarda su faturasını öder, borcunu sorgular ve su kartına yükleme yapar; ödeme kredi kartıyla alınır, kiosk fiş verir. İlk iki kiosk Şahincili ve Cumhuriyet'te kuruldu, 6 kiosk daha sahaya monte edilecek.",
     facts: [
       { value: '8', label: 'kiosk' },
-      { value: '2', label: 'işlem tek cihazda' },
+      { value: '3', label: 'işlem tek cihazda' },
+      { value: '7/24', label: 'hizmet' },
     ],
     sections: [
       {
         heading: 'Proje kapsamı',
         paragraphs: [
-          "Ordu'da su faturası tahsilatını ve kartlı su sayaçlarının kontör dolumunu Ordu Büyükşehir Belediyesi'ne bağlı OSKİ yürütmektedir. OSKİ için kurulan 8 kiosk bu iki işlemi tek cihazda toplar; abone vezneye ya da kontör dolum noktasına gitmeden işlemini kioskta yapar.",
+          "Ordu'da su faturası tahsilatını ve kartlı su sayaçlarının yüklemesini Ordu Büyükşehir Belediyesi'ne bağlı OSKİ yürütüyor. OSKİ için ürettiğimiz kiosklar fatura ödemeyi, borç sorgulamayı ve su kartı yüklemeyi tek cihazda topluyor. Abone vezne sırası beklemeden işlemini kioskta yapıyor.",
+          'Kioskların donanımını, dış mekân kabinini ve saçağını biz ürettik. Kiosklar sahada "OSKİ Dijital İşlem Merkezi" adıyla hizmet veriyor.',
         ],
       },
       {
-        heading: 'Kiosklarda hangi işlemler yapılır?',
+        heading: "Ordu'da OSKİ kioskları nerede?",
+        paragraphs: ["8 kioskun tamamını OSKİ'ye teslim ettik. İlk iki kiosk şu noktalarda kuruldu:"],
+        list: ['Şahincili', 'Cumhuriyet'],
+        after: ['Kalan 6 kiosk da sahaya monte edilecek.'],
+      },
+      {
+        heading: 'OSKİ kioskunda neler yapılır?',
         list: [
-          { label: 'Su faturası ödeme', text: 'Abone su faturasını kioskta kredi kartıyla öder.' },
-          { label: 'EKS kontör yükleme', text: 'Kartlı (ön ödemeli) su sayacının kartına kontör yüklenir.' },
+          { label: 'Su faturası ödeme', text: 'Abone su faturasını kredi kartıyla öder.' },
+          { label: 'Borç sorgulama', text: "Abonenin güncel borcu OSKİ'nin sisteminden alınır ve ekranda görünür." },
+          { label: 'Su kartı yükleme', text: 'Kartlı (ön ödemeli, EKS) su sayacının kartına yükleme yapılır.' },
+          { label: 'Fiş', text: 'İşlem bitince kiosk yazıcıdan fiş verir.' },
         ],
       },
       {
-        heading: 'Ödeme yöntemi: yalnızca kredi kartı',
-        paragraphs: ['Kiosklarda nakit birimi yoktur; ödeme yalnızca kredi kartıyla alınır.'],
-      },
-      {
-        heading: 'Su idareniz için fatura ve kontör kiosku',
+        heading: 'Yazılım: OSKİ sistemine anlık bağlı',
         paragraphs: [
-          'Abone sistemi ve kartlı sayaç altyapısı her kurumda farklıdır; kiosk yazılımı ve kart okuma donanımı kurumun sistemine göre yapılandırılır. Hangi işlemleri kioska taşımak istediğinizi ve kurulum noktalarını iletin, size özel teklif hazırlayalım.',
+          "Kiosklar, Express Bilgisayar'ın yazılım şirketi Gora Yazılım'ın Vezne Tahsilat Yazılımı ile çalışıyor. Yazılım OSKİ'nin abone sistemine anlık bağlı: abonenin borcu sistemden o an okunuyor, kioskta yapılan ödeme ve su kartı yüklemesi de aynı anda OSKİ'nin sistemine geçiyor.",
+        ],
+      },
+      {
+        heading: 'Ödeme yalnızca kredi kartıyla',
+        paragraphs: ['Kiosklarda nakit birimi yok; ödeme yalnızca kredi kartıyla alınıyor.'],
+      },
+      {
+        heading: 'Donanım ve güvenlik',
+        table: {
+          head: ['Bileşen', 'Açıklama'],
+          rows: [
+            ['Kabin', 'Saçaklı dış mekân kabini, OSKİ renkleri ve logolarıyla'],
+            ['Ekran', '21 inç'],
+            ['Ödeme', 'Kredi kartı POS cihazı'],
+            ['Su kartı', 'Kartlı su sayacının (EKS) kartını okuyup yükleyen kart birimi'],
+            ['Yazıcı', 'Fiş yazıcısı'],
+            ['Alarm', 'Yangın, darbe ve vandalizm durumunda alarm verir'],
+            ['Kamera', 'Saçağın altında güvenlik kamerası'],
+            ['İzleme', 'Kiosklar uzaktan izlenir'],
+          ],
+        },
+      },
+      {
+        heading: 'Su idareniz için fatura ve su kartı kiosku',
+        paragraphs: [
+          'Abone sistemi ve kartlı sayaç altyapısı her su idaresinde farklıdır. OSKİ projesinde olduğu gibi kiosk yazılımını kurumun abone sistemine bağlıyor, kart birimini sayaç altyapısına göre seçiyor, kabini kurumun renkleri ve logosuyla üretiyoruz. Hangi işlemleri kioska taşımak istediğinizi ve kurulum noktalarını iletin, size özel teklif hazırlayalım.',
         ],
         list: [
-          { text: 'Fatura ödeme kiosku', href: '/kullanim-alanlari/fatura-odeme-kiosku/' },
+          { text: 'Fatura ödeme kiosku: özellikler ve ödeme seçenekleri', href: '/kullanim-alanlari/fatura-odeme-kiosku/' },
           { text: 'Belediyeler için kiosk: sıramatik, tahsilat ve akıllı vezne', href: '/kullanim-alanlari/belediye-siramatik-kiosku/' },
+          { text: 'Benzer proje: Adıyaman Belediyesi akıllı vezne, fatura ödeme ve su kartı yükleme', href: '/referanslar/adiyaman-belediyesi/' },
         ],
       },
     ],
     faq: [
-      { q: 'Ordu OSKİ kiosklarında hangi işlemler yapılır?', a: 'Su faturası ödeme ve kartlı su sayacına (EKS) kontör yükleme.' },
-      { q: 'OSKİ kiosklarında nakitle ödeme yapılır mı?', a: 'Hayır. Kiosklarda ödeme yalnızca kredi kartıyla alınır.' },
-      { q: 'EKS kontör yükleme nedir?', a: 'Kartlı su sayacı (EKS) kullanan abone, suyu önceden kontör yükleyerek satın alır. Kioskta abonenin sayaç kartına kontör yüklenir.' },
-      { q: "Ordu'da kaç OSKİ kiosku kuruluyor?", a: 'Ordu Büyükşehir Belediyesi OSKİ için 8 kiosk kurulmaktadır.' },
+      { q: 'Ordu OSKİ kiosklarında hangi işlemler yapılır?', a: 'Su faturası ödenir, borç sorgulanır ve kartlı su sayacının kartına yükleme yapılır. İşlem sonunda kiosk fiş verir.' },
+      { q: 'OSKİ kiosku nerede?', a: "İlk iki kiosk Şahincili ve Cumhuriyet'te kuruldu. Teslim edilen 6 kiosk daha sahaya monte edilecek." },
+      { q: 'OSKİ su kartı kioskta yüklenir mi?', a: 'Evet. Kartlı (ön ödemeli) su sayacının kartı kioskta yüklenir; ödeme kredi kartıyla alınır.' },
+      { q: 'OSKİ kiosklarında nakitle ödeme yapılır mı?', a: 'Hayır. Kiosklarda nakit birimi yok; ödeme yalnızca kredi kartıyla alınır.' },
+      { q: "Kioskta ödenen fatura OSKİ'nin sistemine hemen geçer mi?", a: "Evet. Kiosklar OSKİ'nin abone sistemine anlık bağlı; borç bilgisi sistemden o an okunur, ödeme de aynı anda sisteme işlenir." },
+      { q: 'Su kartı (EKS) nedir?', a: 'Kartlı su sayacı (EKS) kullanan abone suyu önceden öder ve kartına yükler. Kioskta bu yükleme abonenin sayaç kartına yapılır.' },
+      { q: "Ordu'da kaç OSKİ kiosku var?", a: "8 kiosk üretip OSKİ'ye teslim ettik. Bunların 2'si kuruldu, 6'sı sahaya monte edilecek." },
+      { q: 'OSKİ kiosklarını kim üretti?', a: "Kioskları, dış mekân kabinlerini ve saçaklarını Vectanom (Express Bilgisayar) üretti. Kiosklar, Express Bilgisayar'ın yazılım şirketi Gora Yazılım'ın Vezne Tahsilat Yazılımı ile çalışıyor." },
     ],
   },
   { slug: 'necmettin-erbakan-universitesi', name: 'Necmettin Erbakan Üniversitesi', group: 'referanslar/necmettin-erbakan-universitesi', note: 'Üniversite kiosk projesi' },

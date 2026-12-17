@@ -149,6 +149,7 @@ export const nedirPages: Nedir[] = [
         list: [
           { label: 'Konya Büyükşehir Belediyesi', text: '68 Konya Kart dolum ve satış kiosku; günde yaklaşık 60.000 işlem, dış mekânda 7/24 çalışma', href: '/referanslar/konya-buyuksehir-belediyesi/' },
           { label: 'Adıyaman Belediyesi', text: 'Yaman Kart yükleme ve fatura ödemeyi tek cihazda yapan 3 akıllı vezne', href: '/referanslar/adiyaman-belediyesi/' },
+          { label: 'Ordu Büyükşehir Belediyesi OSKİ', text: 'su faturası ödeme, borç sorgulama ve su kartı yükleme yapan 8 kiosk', href: '/referanslar/ordu-oski/' },
           { label: 'KOSKİ', text: 'nakit ve kredi kartlı su bedeli tahsilat kioskları', href: '/referanslar/koski/' },
           { label: 'KASKİ', text: 'Kahramanmaraş tahsilat kiosku', href: '/referanslar/kaski/' },
           { label: 'Sivas Belediyesi', text: 'nakit ve kredi kartlı tahsilat kioskları', href: '/referanslar/sivas-belediyesi/' },
@@ -244,7 +245,7 @@ export const nedirPages: Nedir[] = [
       {
         heading: 'Gerçek bir örnek: belediye tahsilat kioskları',
         paragraphs: [
-          'Belediyelerde vatandaşlar su, vergi ve benzeri bedelleri gişede sıra beklemeden kiosktan ödeyebilir. Konya Büyükşehir Belediyesi, KOSKİ, KASKİ, Sivas ve Iğdır belediyeleri için tahsilat kioskları ürettik. Yerinde çekilmiş fotoğraflar ve proje notları için referanslar sayfamıza bakabilirsiniz.',
+          'Belediyelerde vatandaşlar su, vergi ve benzeri bedelleri gişede sıra beklemeden kiosktan ödeyebilir. Konya Büyükşehir Belediyesi, Ordu Büyükşehir Belediyesi OSKİ, KOSKİ, KASKİ, Sivas ve Iğdır belediyeleri için tahsilat kioskları ürettik. Yerinde çekilmiş fotoğraflar ve proje notları için referanslar sayfamıza bakabilirsiniz.',
         ],
         list: [
           { text: 'Konya Kart dolum ve satış kioskları: 68 cihazlık proje', href: '/referanslar/konya-buyuksehir-belediyesi/' },
