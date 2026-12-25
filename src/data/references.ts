@@ -326,6 +326,7 @@ export const references: Reference[] = [
   {
     // Kullanıcı (25 Aralık 2026): her modelden 1 adet. Donanım bilgisi DMO Tekno Katalog kayıtlarından (aynı gün okundu):
     // dmo.gov.tr/TeknoKatalog/Urun/Detay/5412450_1221761 (ATM-EDPTS-5000) ve 5412450_1218337 (ATM-EDPTS-3000); sözleşme 9.07.2027'ye kadar.
+    // Madeni 5 TL katalogda yok; kullanıcı bildirdi (25 Aralık 2026): cihaz 5 TL madeni parayı da alır ve verir.
     // Katalogda 3000 için barkod okuyucu "YOK", fotoğrafta okuyucuya benzer bir birim var; netleşmeden yazılmaz.
     // Doğrulanmayanlar yazılmaz: teslim ve kurulum yeri, vergi ödemeleri (kabinde yazıyor, ekranda yok), belediye sistemiyle bağlantı.
     // Logo: bayburt.bel.tr/upload/temelbilgiler/1663928848.svg (özgün renk).
@@ -352,7 +353,7 @@ export const references: Reference[] = [
           rows: [
             ['Kartla ödeme', 'Temaslı ve temassız POS', 'Temaslı ve temassız POS'],
             ['Kâğıt para', '5–200 TL alır, para üstü verir', 'Yok'],
-            ['Madeni para', '25 kuruş, 50 kuruş ve 1 TL alır, para üstü verir', 'Yok'],
+            ['Madeni para', '25 kuruş, 50 kuruş, 1 TL ve 5 TL alır, para üstü verir', 'Yok'],
             ['Kart okuma', 'Mifare', 'Mifare'],
             ['Yazıcı', '80 mm termal', '80 mm termal'],
             ['Güç kaynağı', '2 kVA', '1 kVA'],
