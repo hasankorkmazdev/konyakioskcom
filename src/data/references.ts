@@ -323,6 +323,76 @@ export const references: Reference[] = [
       caption: "OSKİ, su faturası ödeme, borç sorgulama ve su kartı yükleme yapılan kiosklarını 17 Aralık 2026'da bu videoyla duyurdu.",
     },
   },
+  {
+    // Kullanıcı (25 Aralık 2026): her modelden 1 adet. Donanım bilgisi DMO Tekno Katalog kayıtlarından (aynı gün okundu):
+    // dmo.gov.tr/TeknoKatalog/Urun/Detay/5412450_1221761 (ATM-EDPTS-5000) ve 5412450_1218337 (ATM-EDPTS-3000); sözleşme 9.07.2027'ye kadar.
+    // Katalogda 3000 için barkod okuyucu "YOK", fotoğrafta okuyucuya benzer bir birim var; netleşmeden yazılmaz.
+    // Doğrulanmayanlar yazılmaz: teslim ve kurulum yeri, vergi ödemeleri (kabinde yazıyor, ekranda yok), belediye sistemiyle bağlantı.
+    // Logo: bayburt.bel.tr/upload/temelbilgiler/1663928848.svg (özgün renk).
+    slug: 'bayburt-belediyesi',
+    name: 'Bayburt Belediyesi',
+    group: 'referanslar/bayburt-belediyesi',
+    note: 'Fatura ve borç ödeme, su kartı yükleme için 2 akıllı vezne',
+    useCases: ['fatura-odeme-kiosku', 'belediye-siramatik-kiosku'],
+    title: 'Bayburt Belediyesi Akıllı Vezne Projesi | Vectanom',
+    description: 'Bayburt Belediyesi için ürettiğimiz 2 akıllı vezne: fatura ve borç ödeme, su kartına kredi yükleme. Nakit ve kartlı iki modelin teknik özellikleri.',
+    h1: 'Bayburt Belediyesi Akıllı Vezne Projesi',
+    intro: 'Bayburt Belediyesi için iki farklı modelde birer akıllı vezne ürettik: nakit ve kartla ödeme alan ATM-EDPTS-5000 ile yalnızca kartla çalışan ATM-EDPTS-3000. Vatandaş dokunmatik ekrandan fatura ve borç ödeme ya da su kartına kredi yükleme işlemini seçiyor.',
+    facts: [
+      { value: '2', label: 'akıllı vezne' },
+      { value: '2', label: 'farklı model' },
+      { value: '24 ay', label: 'garanti' },
+    ],
+    sections: [
+      {
+        heading: 'İki akıllı vezne modelinin farkı',
+        paragraphs: ['İki model aynı kabin tasarımını ve belediyenin renklerini taşıyor. Aralarındaki temel fark ödeme birimleri:'],
+        table: {
+          head: ['Özellik', 'ATM-EDPTS-5000', 'ATM-EDPTS-3000'],
+          rows: [
+            ['Kartla ödeme', 'Temaslı ve temassız POS', 'Temaslı ve temassız POS'],
+            ['Kâğıt para', '5–200 TL alır, para üstü verir', 'Yok'],
+            ['Madeni para', '25 kuruş, 50 kuruş ve 1 TL alır, para üstü verir', 'Yok'],
+            ['Kart okuma', 'Mifare', 'Mifare'],
+            ['Yazıcı', '80 mm termal', '80 mm termal'],
+            ['Güç kaynağı', '2 kVA', '1 kVA'],
+          ],
+        },
+      },
+      {
+        heading: 'Nakit ödeme ve para üstü',
+        paragraphs: ["ATM-EDPTS-5000'in para birimleri geri dönüşümlü çalışır: vatandaştan alınan banknot ve madeni para, sonraki işlemlerde para üstü olarak verilebilir. Madeni para biriminin kapasitesi 1.900 adettir."],
+      },
+      {
+        heading: 'Kabin, güvenlik ve uzaktan yönetim',
+        paragraphs: ['Bu özellikler iki modelde de ortak:'],
+        list: [
+          { label: 'Kabin', text: 'İç ve dış ortama uygun, 1–2 mm DKP sac gövde; aydınlatmalı, belediyenin logosu ve Bayburt Kalesi çizimiyle kaplı.' },
+          { label: 'Kilit', text: 'Arkadan açılan kapakta çoklu kilitleme.' },
+          { label: 'Kamera', text: '3 IP kamera ve kayıt ünitesi.' },
+          { label: 'Alarm', text: 'Hırsızlığa karşı siren ve güvenlik sistemi.' },
+          { label: 'Uzaktan yönetim', text: 'SCADA kartıyla cihazın enerjisi ve aydınlatması uzaktan yönetilir.' },
+          { label: 'Bilgisayar', text: 'Intel i5 işlemci, 8 GB bellek, 120 GB SSD ve Windows 10 Professional.' },
+          { label: 'Ses', text: 'Seslendirme sistemi.' },
+          { label: 'Destek', text: '24 ay garanti ve 1 yıl online destek.' },
+        ],
+      },
+      {
+        heading: 'Kamu kurumları için: DMO kataloğunda',
+        paragraphs: ['İki model de Devlet Malzeme Ofisi (DMO) Tekno Katalog\'da yer alıyor. Kurumlar cihazları katalogda şu ürün kodlarıyla bulabilir:'],
+        list: [
+          { label: 'ATM-EDPTS-5000', text: 'DMO ürün kodu 121812-K5058' },
+          { label: 'ATM-EDPTS-3000', text: 'DMO ürün kodu 121304-K5058' },
+        ],
+        after: ['Hangi ödemeleri almak istediğinizi ve kurulum noktalarını iletin, kurumunuza uygun modeli birlikte belirleyelim.'],
+      },
+    ],
+    faq: [
+      { q: 'Bayburt Belediyesi akıllı veznelerinde hangi işlemler var?', a: 'Ana ekranda iki işlem bulunuyor: fatura ve borç ödeme ile su kartına kredi yükleme.' },
+      { q: 'Akıllı vezne nakit para alıp para üstü verir mi?', a: 'ATM-EDPTS-5000 modeli kâğıt ve madeni para alır, para üstü verebilir. ATM-EDPTS-3000 modeli yalnızca banka kartı ve kredi kartıyla çalışır.' },
+      { q: "Akıllı vezne DMO'dan alınabilir mi?", a: 'Her iki model de DMO Tekno Katalog\'da yer alıyor: ATM-EDPTS-5000 için ürün kodu 121812-K5058, ATM-EDPTS-3000 için 121304-K5058.' },
+    ],
+  },
   { slug: 'necmettin-erbakan-universitesi', name: 'Necmettin Erbakan Üniversitesi', group: 'referanslar/necmettin-erbakan-universitesi', note: 'Üniversite kiosk projesi' },
   { slug: 'cukurova-havalimani', name: 'Çukurova Uluslararası Havalimanı', group: 'referanslar/cukurova-havalimani', note: 'Havalimanı kiosk projesi', useCases: ['havalimani-check-in-kiosku'] },
 ];
