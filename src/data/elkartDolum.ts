@@ -97,13 +97,15 @@ export const elkartDolumSayfasi: DolumSayfasi = {
   title: "Elkart Dolum Noktaları: En Yakın Elkart ATM'si | Vectanom",
   description: "Konya'daki 68 Elkart (Konya Kart) dolum ATM'sinin mahalle mahalle listesi. Konumunuzu paylaşın, size en yakın dolum noktasını ve yol tarifini gösterelim.",
   h1: "Elkart Dolum Noktaları: Size En Yakın Dolum ATM'si",
-  intro: "Konya'da Elkart'a (Konya Kart) bakiye yükleyebileceğiniz 68 Konbeltaş dolum ATM'si var; çoğu otobüs ve tramvay duraklarında. Hepsini aşağıda haritada ve durak adı, mahalle ve ilçesiyle listede gösteriyoruz. \"Konumumu kullan\" düğmesine basarsanız liste size en yakın ATM'den başlayarak sıralanır.",
-  notice: "Bu sayfa Konya Büyükşehir Belediyesi'nin ya da Konbeltaş'ın resmi sayfası değildir. Bu ATM'leri üreten ve servisini veren ekip olarak hazırladık.",
+  // Giriş ve not kısa tutulur: harita telefonda da ilk ekranda görünmeli. Ayrıntılar locator.details içinde, haritanın altında.
+  intro: "Konya'daki 68 Elkart (Konya Kart) dolum ATM'si haritada. Konumunuzu paylaşın, size en yakın ATM'yi görün.",
+  notice: "Konya Büyükşehir Belediyesi'nin ya da Konbeltaş'ın resmi sayfası değildir; ATM'leri üreten ve servisini veren ekip hazırladı.",
   published: '2026-12-09',
   checked: '2026-12-09',
   photoId: 'konya-buyuksehir-belediyesi-tahsilat-kiosku-1',
   locator: {
     heading: "Elkart dolum ATM'leri haritası (68 nokta)",
+    details: "Konya'da Elkart'a bakiye yükleyebileceğiniz 68 Konbeltaş dolum ATM'si var; çoğu otobüs ve tramvay duraklarında. Hepsi haritada ve durak adı, mahalle ve ilçesiyle listede yer alıyor. Sayfa açılınca tarayıcınız konum izni ister; izin verirseniz yeriniz ve en yakın ATM haritada gösterilir, liste size en yakın ATM'den başlayarak sıralanır. Haritadaki \"En yakın kiosku bul\" düğmesiyle konumunuzu yenileyebilirsiniz.",
     text: "Haritadaki bir noktaya ya da listedeki bir ATM'ye dokunun; yol tarifi için Google Haritalar'da ya da Yandex Haritalar'da açın. Konumunuz yalnızca tarayıcınızda kullanılır, bize gönderilmez. Mesafeler kuş uçuşudur.",
     source: "ATM konumları servis kayıtlarımızdan alındı ve Konya Büyükşehir Belediyesi'nin dolum noktaları listesiyle tek tek karşılaştırıldı. Otogar, Kampüs, Zafer ve Kültürpark gibi noktalarda aynı yerde birden fazla ATM var; haritada bu noktalardaki ATM sayısı yazıyor. Mahalle bilgisi OpenStreetMap verisinden alındı.",
   },
@@ -160,7 +162,7 @@ export const elkartDolumSayfasi: DolumSayfasi = {
     { label: 'Güncel ulaşım ücretleri ve bakiye yükleme işlemleri', href: 'https://konyakart.konya.bel.tr/sayfa/konyakart-bakiye-yukleme-islemleri' },
   ],
   faq: [
-    { q: 'En yakın Elkart dolum noktası nerede?', a: "Bu sayfadaki \"Konumumu kullan\" düğmesine basın; liste size en yakın dolum ATM'sinden başlayarak sıralanır ve haritada gösterilir. Konum izni vermek istemezseniz durak, mahalle ya da ilçe adıyla arayabilirsiniz." },
+    { q: 'En yakın Elkart dolum noktası nerede?', a: "Bu sayfada konum izni verin ya da haritadaki \"En yakın kiosku bul\" düğmesine basın; liste size en yakın dolum ATM'sinden başlayarak sıralanır ve haritada gösterilir. Konum izni vermek istemezseniz durak, mahalle ya da ilçe adıyla arayabilirsiniz." },
     { q: 'Elkart ile Konya Kart aynı kart mı?', a: "Evet. Konya'nın toplu ulaşım kartı önce Elkart adını taşıyordu, bugün Konya Kart (resmi yazımıyla Konyakart) adıyla kullanılıyor. elkart.konya.bel.tr adresi de artık Konyakart sitesine yönleniyor." },
     { q: "Elkart dolum ATM'leri 7/24 açık mı?", a: "Evet. Dolum ATM'leri dış mekân kabinlerinde 7/24 çalışır." },
     { q: "Dolum ATM'sinde kredi kartıyla yükleme yapılır mı?", a: "Evet. ATM'ler kâğıt paranın yanında temassız, çipli ve manyetik şeritli kredi kartlarıyla da ödeme alır." },

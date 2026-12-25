@@ -151,7 +151,7 @@ export interface DolumSayfasi {
   published: string; // YYYY-AA-GG
   checked: string; // konum listesinin son kontrol tarihi (YYYY-AA-GG); sitemap lastmod da buradan gelir
   photoId: string; // referanslar/konya-buyuksehir-belediyesi grubundan sayfa başı fotoğrafı
-  locator: { heading: string; text: string; source: string }; // harita ve liste bölümü
+  locator: { heading: string; details: string; text: string; source: string }; // harita ve liste bölümü; details ve text haritanın altında
   sections: ContentSection[]; // listeden sonra gelen bilgi bölümleri
   officialLinks: { label: string; href: string }[]; // resmi sayfalara dış bağlantılar
   faq: { q: string; a: string; link?: { href: string; label: string } }[];
