@@ -328,23 +328,30 @@ export const references: Reference[] = [
     // dmo.gov.tr/TeknoKatalog/Urun/Detay/5412450_1221761 (ATM-EDPTS-5000) ve 5412450_1218337 (ATM-EDPTS-3000); sözleşme 9.07.2027'ye kadar.
     // Madeni 5 TL katalogda yok; kullanıcı bildirdi (25 Aralık 2026): cihaz 5 TL madeni parayı da alır ve verir.
     // Katalogda 3000 için barkod okuyucu "YOK", fotoğrafta okuyucuya benzer bir birim var; netleşmeden yazılmaz.
-    // Doğrulanmayanlar yazılmaz: teslim ve kurulum yeri, vergi ödemeleri (kabinde yazıyor, ekranda yok), belediye sistemiyle bağlantı.
+    // Doğrulanmayanlar yazılmaz: teslim ve kurulum yeri, belediye sistemiyle bağlantı.
+    // İşlem listesi kabinlerin üzerindeki yazılardan (fotoğraflar); kullanıcı eklenmesini istedi (25 Aralık 2026).
     // Logo: bayburt.bel.tr/upload/temelbilgiler/1663928848.svg (özgün renk).
     slug: 'bayburt-belediyesi',
     name: 'Bayburt Belediyesi',
     group: 'referanslar/bayburt-belediyesi',
-    note: 'Fatura ve borç ödeme, su kartı yükleme için 2 akıllı vezne',
+    note: 'Su faturası, belediye vergileri ve su kartı yükleme için 2 akıllı vezne',
     useCases: ['fatura-odeme-kiosku', 'belediye-siramatik-kiosku'],
     title: 'Bayburt Belediyesi Akıllı Vezne Projesi | Vectanom',
-    description: 'Bayburt Belediyesi için üretilen 2 akıllı vezne: fatura ve borç ödeme, su kartına kredi yükleme. Nakit ve kartlı iki modelin teknik özellikleri.',
+    description: 'Bayburt Belediyesi akıllı vezneleri: su faturası, emlak, çevre temizlik ve ilan reklam vergisi ödeme, su kartı yükleme. Nakit ve kartlı iki model.',
     h1: 'Bayburt Belediyesi Akıllı Vezne Projesi',
-    intro: 'Bayburt Belediyesi için iki farklı modelde toplam 2 akıllı vezne üretilmiştir. ATM-EDPTS-5000 modeli nakit ve kartla, ATM-EDPTS-3000 modeli yalnızca kartla ödeme kabul eder. Vatandaşlar dokunmatik ekran üzerinden fatura ve borç ödeme ile su kartına kredi yükleme işlemlerini gerçekleştirir.',
+    intro: 'Bayburt Belediyesi için iki farklı modelde toplam 2 akıllı vezne üretilmiştir. ATM-EDPTS-5000 modeli nakit ve kartla, ATM-EDPTS-3000 modeli yalnızca kartla ödeme kabul eder. Vatandaşlar su faturası, emlak vergisi, ilan reklam vergisi ve çevre temizlik vergisi ödemelerini akıllı vezneden yapar, su kartına kredi yükler.',
     facts: [
       { value: '2', label: 'akıllı vezne' },
       { value: '2', label: 'farklı model' },
       { value: '24 ay', label: 'garanti' },
     ],
     sections: [
+      {
+        heading: 'Akıllı veznede yapılan işlemler',
+        paragraphs: ['Akıllı vezneler 7/24 hizmet verecek şekilde tasarlanmıştır. Cihazlarda aşağıdaki işlemler yapılır:'],
+        list: ['Su faturası ödeme', 'Emlak vergisi ödeme', 'İlan reklam vergisi ödeme', 'Çevre temizlik vergisi ödeme', 'Su kartına kredi yükleme', 'Diğer belediye vergilerinin ödenmesi'],
+        after: ['Dokunmatik ekranda bu işlemler "Fatura / Borç Ödeme" ve "Su Kartına Kredi Yükle" başlıkları altında sunulur.'],
+      },
       {
         heading: 'Akıllı vezne modelleri ve teknik özellikleri',
         paragraphs: ['Her iki model de belediyenin kurumsal renkleriyle, aynı kabin tasarımında üretilmiştir. Modeller ödeme birimleri ve güç kaynağı bakımından ayrılır:'],
@@ -389,7 +396,7 @@ export const references: Reference[] = [
       },
     ],
     faq: [
-      { q: 'Bayburt Belediyesi akıllı veznelerinde hangi işlemler yapılır?', a: 'Akıllı veznelerde fatura ve borç ödeme ile su kartına kredi yükleme işlemleri yapılır.' },
+      { q: 'Bayburt Belediyesi akıllı veznelerinde hangi işlemler yapılır?', a: 'Su faturası, emlak vergisi, ilan reklam vergisi, çevre temizlik vergisi ve diğer belediye vergileri ödenir, su kartına kredi yüklenir.' },
       { q: 'Akıllı vezneler nakit ödeme kabul eder mi?', a: 'ATM-EDPTS-5000 modeli banknot ve madeni para kabul eder, para üstü verebilir. ATM-EDPTS-3000 modelinde ödeme yalnızca banka kartı veya kredi kartıyla alınır.' },
       { q: "Akıllı vezneler DMO üzerinden temin edilebilir mi?", a: 'Evet. Her iki model de DMO Tekno Katalog\'da yer almaktadır. Ürün kodu ATM-EDPTS-5000 için 121812-K5058, ATM-EDPTS-3000 için 121304-K5058\'dir.' },
     ],

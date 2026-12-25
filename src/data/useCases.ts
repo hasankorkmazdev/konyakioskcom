@@ -241,7 +241,7 @@ export const useCases: UseCase[] = [
           { text: "Konya Kart (Elkart) dolum kiosklarının durak ve mahalle listesi", href: '/elkart-dolum-noktalari/' },
           { label: 'Adıyaman Belediyesi', text: '3 akıllı vezne; fatura, su kartı, Yaman Kart yükleme ve kart satışı tek cihazda, iki kurum için iki POS', href: '/referanslar/adiyaman-belediyesi/' },
           { label: 'Ordu Büyükşehir Belediyesi OSKİ', text: 'su faturası ödeme, borç sorgulama ve su kartı yükleme yapan, kartla ödeme alan 8 kiosk', href: '/referanslar/ordu-oski/' },
-          { label: 'Bayburt Belediyesi', text: 'fatura ve borç ödeme, su kartına kredi yükleme için 2 akıllı vezne; biri nakit ve kartla, diğeri yalnızca kartla çalışır', href: '/referanslar/bayburt-belediyesi/' },
+          { label: 'Bayburt Belediyesi', text: 'su faturası, emlak, çevre temizlik ve ilan reklam vergisi ödeme ile su kartı yükleme için 2 akıllı vezne; biri nakit ve kartla, diğeri yalnızca kartla çalışır', href: '/referanslar/bayburt-belediyesi/' },
           { label: 'KOSKİ', text: 'Konya su idaresi için nakit ve kredi kartlı su bedeli tahsilat kioskları', href: '/referanslar/koski/' },
           { label: 'KASKİ', text: 'Kahramanmaraş su idaresi için tahsilat kiosku', href: '/referanslar/kaski/' },
           { label: 'Sivas Belediyesi', text: 'nakit ve kredi kartlı tahsilat kioskları', href: '/referanslar/sivas-belediyesi/' },
