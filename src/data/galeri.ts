@@ -19,7 +19,7 @@ const titles: Record<string, { title: string; blurb: string }> = {
   'referanslar/kaski': { title: 'KASKİ', blurb: 'Kiosk tahsilat sistemi.' },
   'referanslar/sivas-belediyesi': { title: 'Sivas Belediyesi', blurb: 'Kiosk tahsilat sistemi.' },
   'referanslar/igdir-belediyesi': { title: 'Iğdır Belediyesi', blurb: 'Kiosk tahsilat sistemi.' },
-  'referanslar/bayburt-belediyesi': { title: 'Bayburt Belediyesi', blurb: 'Fatura ve borç ödeme, su kartı yükleme için akıllı vezneler.' },
+  'referanslar/bayburt-belediyesi': { title: 'Bayburt Belediyesi', blurb: 'Su faturası, belediye vergileri ve su kartı yükleme için akıllı vezneler.' },
   'referanslar/ordu-oski': { title: 'Ordu OSKİ', blurb: 'Su faturası ödeme, borç sorgulama ve su kartı yükleme kioskları.' },
 };
 
@@ -44,7 +44,7 @@ const altOverrides: Record<string, string> = {
   'bayburt-belediyesi-akilli-vezne-1': 'Bayburt Belediyesi akıllı vezneleri: solda nakit ve kartlı ATM-EDPTS-5000, sağda kartlı ATM-EDPTS-3000',
   'bayburt-belediyesi-akilli-vezne-2': 'ATM-EDPTS-5000 akıllı vezne, saçaklı ve aydınlatmalı kabinin çapraz görünümü',
   'bayburt-belediyesi-akilli-vezne-3': 'Bayburt akıllı vezne ekranı: fatura ve borç ödeme, su kartına kredi yükleme',
-  'bayburt-belediyesi-akilli-vezne-4': 'Bayburt Belediyesi akıllı veznesinin yan ve arka yüzü',
+  'bayburt-belediyesi-akilli-vezne-4': 'Bayburt akıllı veznesinin yan ve arka yüzü: su faturası, emlak, ilan reklam ve çevre temizlik vergisi, kart yükleme',
 };
 
 function altFor(title: string, id: string): string {
