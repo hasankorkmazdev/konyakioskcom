@@ -279,6 +279,28 @@
     "h": 1200
    }
   ],
+  "referanslar/bayburt-belediyesi": [
+   {
+    "id": "bayburt-belediyesi-akilli-vezne-1",
+    "w": 1200,
+    "h": 1110
+   },
+   {
+    "id": "bayburt-belediyesi-akilli-vezne-2",
+    "w": 765,
+    "h": 1135
+   },
+   {
+    "id": "bayburt-belediyesi-akilli-vezne-3",
+    "w": 664,
+    "h": 1200
+   },
+   {
+    "id": "bayburt-belediyesi-akilli-vezne-4",
+    "w": 824,
+    "h": 1200
+   }
+  ],
   "referanslar/igdir-belediyesi": [
    {
     "id": "igdir-belediyesi-tahsilat-kiosku-1",
@@ -367,6 +389,11 @@
    "src": "/images/referanslar/logolar/adiyaman-belediyesi.svg",
    "w": 160,
    "h": 65
+  },
+  "bayburt-belediyesi": {
+   "src": "/images/referanslar/logolar/bayburt-belediyesi.svg",
+   "w": 637,
+   "h": 656
   },
   "cukurova-havalimani": {
    "src": "/images/referanslar/logolar/cukurova-havalimani.webp",

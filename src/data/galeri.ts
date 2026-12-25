@@ -19,6 +19,7 @@ const titles: Record<string, { title: string; blurb: string }> = {
   'referanslar/kaski': { title: 'KASKİ', blurb: 'Kiosk tahsilat sistemi.' },
   'referanslar/sivas-belediyesi': { title: 'Sivas Belediyesi', blurb: 'Kiosk tahsilat sistemi.' },
   'referanslar/igdir-belediyesi': { title: 'Iğdır Belediyesi', blurb: 'Kiosk tahsilat sistemi.' },
+  'referanslar/bayburt-belediyesi': { title: 'Bayburt Belediyesi', blurb: 'Fatura ve borç ödeme, su kartı yükleme için akıllı vezneler.' },
   'referanslar/ordu-oski': { title: 'Ordu OSKİ', blurb: 'Su faturası ödeme, borç sorgulama ve su kartı yükleme kioskları.' },
 };
 
@@ -40,6 +41,10 @@ const altOverrides: Record<string, string> = {
   'ordu-oski-kiosku-2': 'OSKİ kioskunun yan paneli: su faturası öde, borç sorgula, su kartı yükle',
   'ordu-oski-kiosku-3': 'OSKİ kiosku ekranı: TC kimlik, abone ya da sicil numarasıyla borç sorgulama',
   'ordu-oski-kiosku-4': 'OSKİ kiosku ekranı: su kartına yüklenecek tutarın seçilmesi',
+  'bayburt-belediyesi-akilli-vezne-1': 'Bayburt Belediyesi akıllı vezneleri: solda nakit ve kartlı ATM-EDPTS-5000, sağda kartlı ATM-EDPTS-3000',
+  'bayburt-belediyesi-akilli-vezne-2': 'ATM-EDPTS-5000 akıllı vezne, saçaklı ve aydınlatmalı kabinin çapraz görünümü',
+  'bayburt-belediyesi-akilli-vezne-3': 'Bayburt akıllı vezne ekranı: fatura ve borç ödeme, su kartına kredi yükleme',
+  'bayburt-belediyesi-akilli-vezne-4': 'Bayburt Belediyesi akıllı veznesinin yan ve arka yüzü',
 };
 
 function altFor(title: string, id: string): string {
@@ -101,7 +106,7 @@ export const productPhotoGroups: Record<string, string[]> = {
 /** Kullanım alanı sayfası -> gösterilecek galeri grupları */
 export const useCasePhotoGroups: Record<string, string[]> = {
   'self-servis-siparis-kiosku': ['urunler/self-servis-kiosk'],
-  'belediye-siramatik-kiosku': ['urunler/tahsilat-kabini', 'urunler/odeme-kiosku', 'referanslar/koski', 'referanslar/sivas-belediyesi', 'referanslar/igdir-belediyesi', 'referanslar/ordu-oski'],
+  'belediye-siramatik-kiosku': ['urunler/tahsilat-kabini', 'urunler/odeme-kiosku', 'referanslar/koski', 'referanslar/sivas-belediyesi', 'referanslar/igdir-belediyesi', 'referanslar/ordu-oski', 'referanslar/bayburt-belediyesi'],
   'hastane-kiosk': ['urunler/dikey-kiosk', 'urunler/standart-kiosk'],
   'havalimani-check-in-kiosku': ['urunler/dikey-kiosk', 'urunler/standart-kiosk'],
   'kutuphane-kiosku': ['urunler/kutuphane-kiosk'],
